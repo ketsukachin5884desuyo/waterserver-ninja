@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --slate:#14334A; --slate2:#1E4A68; --ice:#A9D6E8; --ice-bg:#EDF3F6;
+  --line:#CBDEE8; --ink:#22303A; --muted:#5A7182; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--ice-bg);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:var(--slate2)}
+header.site-head{background:var(--slate);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:22px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--ice);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#DCEEF7;text-decoration:none;border-bottom:1px solid rgba(169,214,232,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:25px;line-height:1.5;color:var(--slate);margin:6px 0 12px}
+h2{font-size:19px;color:var(--slate);border-left:5px solid var(--ice);padding-left:10px;margin:28px 0 10px;line-height:1.5}
+h3{font-size:16.5px;color:var(--slate2);margin:20px 0 6px}
+p{margin:8px 0}
+.lead{font-size:16.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;color:var(--slate);margin-bottom:4px}
+.point-box ul{margin:4px 0 4px 18px;padding:0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ice);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--slate2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--slate);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;color:var(--ice);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:14.5px}
+table.fact-table th{background:var(--slate);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-space:nowrap}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--slate2);letter-spacing:.08em}
+.scene-card h3{margin:4px 0 6px;font-size:17px}
+.scene-card p{font-size:14.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0}
+.key-list li{margin:6px 0}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+footer{background:var(--slate);color:#DCEEF7;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#DCEEF7;text-decoration:none}
+footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
+</style>
+<title>このサイトについて｜サーバー水、ほんとのところ</title>
+<meta content="「サーバー水、ほんとのところ」の運営方針。売り文句を場面ごとに確かめる姿勢、情報の出どころの扱い、健康効果を効能として書かない理由を説明します。" name="description"/>
+<link href="https://waterserver.nomaki.jp/about/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="このサイトについて｜サーバー水、ほんとのところ" property="og:title"/>
+<meta content="「サーバー水、ほんとのところ」の運営方針。売り文句を場面ごとに確かめる姿勢、情報の出どころの扱い、健康効果を効能として書かない理由を説明します。" property="og:description"/>
+<meta content="https://waterserver.nomaki.jp/about/" property="og:url"/>
+<meta content="サーバー水、ほんとのところ" property="og:site_name"/></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../">サーバー水、ほんとのところ</a></div>
+<div class="site-sub">ウォーターサーバーの売り文句を、生活の場面ごとに確かめる検証ノート</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../measure/">検証の物差し</a>
+<a href="../compare/">方式の比較</a>
+<a href="../notfor/">向かない用途</a>
+<a href="../about/">このサイトについて</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="「サーバー水、ほんとのところ」の運営方針。売り文句を場面ごとに確かめる姿勢、情報の出どころの扱い、健康効果を効能として書かない理由を説明します。" data-page="about" data-title="このサイトについて｜サーバー水、ほんとのところ">
+<h1>このサイトについて</h1>
+<h2>なぜ「検証」なのか</h2>
+<p>運営者自身、ウォーターサーバーには良い印象を持っていませんでした。強引な営業のイメージが強く、触りたくないジャンルのひとつでした。転機は、子どもが生まれた友人から「ミルク作りにこれほど助かるとは思わなかった」と聞いたことです。売り文句ではなく生活の場面から入れば、この道具の本当のところが見えるのではないか。そう考えて、売り文句を場面ごとに確かめる形でこのサイトを作っています。</p>
+<h2>情報の出どころと、割り引き方</h2>
+<p>掲載する情報は、メーカーの公表情報、メーカー公式サイトに掲載された利用者の声、個人ブログや専門家の記事に基づきます。ただし、メーカー公式サイトに載る利用者の声は、好意的なものが選ばれやすい傾向があります。このサイトでは、その割り引きを読者にも共有します。各ページの末尾に出どころと確認日を記し、逆の声（期待外れ、やめた理由）も同じページに併記するようにしています。</p>
+<h2>書かないこと</h2>
+<ul class="key-list">
+<li>健康への効果を、効能として断定しません。白湯などは「続くかどうか」という手間の問題として扱います。</li>
+<li>確認できていない機種の価格や仕様を、推測で書きません。方式の一般的な事実と、機種ごとの数字は分けて扱います。</li>
+<li>おすすめランキングを入口には置きません。比較は、場面の検証のあとに置きます。</li>
+</ul>
+<h2>広告について</h2>
+<p>このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。リンクの有無で、検証の内容や向かない用途の記載を変えることはしません。</p>
+<div class="rel-links">
+関連：<a href="../">トップ</a><a href="../measure/">検証の物差し</a><a href="../notfor/">向かない用途・期待外れ集</a>
+</div>
+<p class="checked-note">サイト開設：2026年12月。掲載内容は確認日時点の調査に基づきます。</p>
+</section>
+</main>
+<footer>
+<div class="foot-name">サーバー水、ほんとのところ</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../scenes/milk/">夜中の調乳</a>
+<a href="../scenes/elderly/">高齢の実家へ</a>
+<a href="../scenes/medication/">服薬と介護</a>
+<a href="../scenes/disaster/">断水・停電</a>
+<a href="../scenes/cooking/">料理の下ごしらえ</a>
+<a href="../measure/">検証の物差し</a>
+<a href="../compare/">方式の比較</a>
+<a href="../notfor/">向かない用途</a>
+<a href="../about/">このサイトについて</a>
+</nav>
+<p>このサイトは、ウォーターサーバーの売り文句を生活の場面ごとに確かめる個人運営の検証ノートです。掲載情報は確認時点のもので、価格や仕様は変わることがあります。申し込みの前に、各メーカーの公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
