@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --slate:#14334A; --slate2:#1E4A68; --ice:#A9D6E8; --ice-bg:#EDF3F6;
+  --line:#CBDEE8; --ink:#22303A; --muted:#5A7182; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--ice-bg);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:var(--slate2)}
+header.site-head{background:var(--slate);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:22px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--ice);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#DCEEF7;text-decoration:none;border-bottom:1px solid rgba(169,214,232,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:25px;line-height:1.5;color:var(--slate);margin:6px 0 12px}
+h2{font-size:19px;color:var(--slate);border-left:5px solid var(--ice);padding-left:10px;margin:28px 0 10px;line-height:1.5}
+h3{font-size:16.5px;color:var(--slate2);margin:20px 0 6px}
+p{margin:8px 0}
+.lead{font-size:16.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;color:var(--slate);margin-bottom:4px}
+.point-box ul{margin:4px 0 4px 18px;padding:0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ice);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--slate2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--slate);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;color:var(--ice);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:14.5px}
+table.fact-table th{background:var(--slate);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-space:nowrap}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--slate2);letter-spacing:.08em}
+.scene-card h3{margin:4px 0 6px;font-size:17px}
+.scene-card p{font-size:14.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0}
+.key-list li{margin:6px 0}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+footer{background:var(--slate);color:#DCEEF7;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#DCEEF7;text-decoration:none}
+footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
+</style>
+<title>夜中の調乳に、サーバーのお湯は使えるか｜サーバー水、ほんとのところ</title>
+<meta content="粉ミルクの調乳に推奨される70℃以上に、ウォーターサーバーの温水（80〜90℃）は届くのか。冷ます手間、夜間の音、消毒には使えないことまで、場面に沿って確かめます。" name="description"/>
+<link href="https://waterserver.nomaki.jp/scenes/milk/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="夜中の調乳に、サーバーのお湯は使えるか｜サーバー水、ほんとのところ" property="og:title"/>
+<meta content="粉ミルクの調乳に推奨される70℃以上に、ウォーターサーバーの温水（80〜90℃）は届くのか。冷ます手間、夜間の音、消毒には使えないことまで、場面に沿って確かめます。" property="og:description"/>
+<meta content="https://waterserver.nomaki.jp/scenes/milk/" property="og:url"/>
+<meta content="サーバー水、ほんとのところ" property="og:site_name"/></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../../">サーバー水、ほんとのところ</a></div>
+<div class="site-sub">ウォーターサーバーの売り文句を、生活の場面ごとに確かめる検証ノート</div>
+<nav>
+<a href="../../">トップ</a>
+<a href="../../measure/">検証の物差し</a>
+<a href="../../compare/">方式の比較</a>
+<a href="../../notfor/">向かない用途</a>
+<a href="../../about/">このサイトについて</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="粉ミルクの調乳に推奨される70℃以上に、ウォーターサーバーの温水（80〜90℃）は届くのか。冷ます手間、夜間の音、消毒には使えないことまで、場面に沿って確かめます。" data-page="milk" data-title="夜中の調乳に、サーバーのお湯は使えるか｜サーバー水、ほんとのところ">
+<h1>夜中の調乳に、サーバーのお湯は使えるか</h1>
+<p class="lead">夜中の授乳でつらいのは、眠い中でお湯を沸かし、温度を確かめ、冷ます、その一連の作業です。ウォーターサーバーが本当に肩代わりできるのは、どの部分までなのかを分けます。</p>
+<div class="point-box">
+<div class="box-title">この場面で確かめること</div>
+<ul>
+<li>調乳に推奨される温度に、サーバーの温水が届くか</li>
+<li>作ったあとの「冷ます」手間はどうなるか</li>
+<li>夜中に使うときの音と明かり</li>
+<li>消毒など、サーバーでは代われない作業</li>
+</ul>
+</div>
+<h2>温度は届く。ただし機種ごとの確認が前提</h2>
+<p>粉ミルクの調乳では、70℃以上のお湯を使うことが推奨されています。ウォーターサーバーの温水は一般に80〜90℃とされるので、温度の上では届く範囲にあります。ただし設定温度は機種ごとに違います。「温水が出る」ことと「調乳に使える温度か」は別の話として、検討中の機種の公式仕様で設定温度を確認してください。温度の物差し全体は<a href="../../measure/">検証の物差し</a>にまとめています。</p>
+<h2>「冷ます」手間は残る</h2>
+<p>サーバーが消してくれるのは「沸かす」工程だけです。作ったミルクを飲める温度まで冷ます作業は残ります。温水と冷水の両方が手元にあると温度調整自体はしやすくなりますが、「入れたらすぐ飲ませられる」わけではありません。ここを取り違えると、期待外れになります。</p>
+<h2>夜の使い勝手</h2>
+<div class="voice">
+<div class="voice-label">利用者の声</div>
+<p>夜に喉が渇いて目が覚めたときにも、すぐに冷たい水が飲めることに感謝している、という声があります。台所で電気ケトルを沸かす音や明かりなしに、少量だけ注げる点が夜間には効きます。</p>
+<p class="voice-src">フレシャス公式サイトに掲載された利用者の声より（2026年12月5日確認）</p>
+</div>
+<p>同じ「一杯だけ」の需要は、夜食のインスタントスープなどにもあります。満水のケトルを沸かす無駄がない、というのが夜の場面でのサーバーの実質的な価値です。</p>
+<div class="warn">
+<div class="box-title">サーバーでは代われないこと</div>
+<p>哺乳瓶の消毒など、煮沸が必要な場面では80〜90℃では足りません。メーカーの案内でも、煮沸が必要な用途はサーバーの水が向かない用途に挙げられています。消毒はこれまで通りの方法を続けてください。向かない用途の一覧は<a href="../../notfor/">向かない用途・期待外れ集</a>にあります。</p>
+</div>
+<div class="summary-box">
+<div class="box-title">この場面のまとめ</div>
+<p>調乳の温度には届きます。夜中に沸かす音と待ち時間が消えるのも確かです。ただし冷ます手間と消毒は残るので、「授乳の作業が半分になる」が正確なところです。</p>
+</div>
+<div class="rel-links">
+関連：<a href="../../measure/">検証の物差し（温度の真実）</a><a href="../../compare/">方式の比較</a><a href="../../scenes/disaster/">断水・停電時の備え</a>
+</div>
+<ul class="src-list">
+<li>参考：フレシャス公式サイト 利用者の声（Slat）</li>
+<li>参考：オーケンウォーター公式コラム（向かない用途の表）</li>
+</ul>
+<p class="checked-note">このページの内容は2026年12月5日時点の調査に基づきます。</p>
+</section>
+</main>
+<footer>
+<div class="foot-name">サーバー水、ほんとのところ</div>
+<nav>
+<a href="../../">トップ</a>
+<a href="../../scenes/milk/">夜中の調乳</a>
+<a href="../../scenes/elderly/">高齢の実家へ</a>
+<a href="../../scenes/medication/">服薬と介護</a>
+<a href="../../scenes/disaster/">断水・停電</a>
+<a href="../../scenes/cooking/">料理の下ごしらえ</a>
+<a href="../../measure/">検証の物差し</a>
+<a href="../../compare/">方式の比較</a>
+<a href="../../notfor/">向かない用途</a>
+<a href="../../about/">このサイトについて</a>
+</nav>
+<p>このサイトは、ウォーターサーバーの売り文句を生活の場面ごとに確かめる個人運営の検証ノートです。掲載情報は確認時点のもので、価格や仕様は変わることがあります。申し込みの前に、各メーカーの公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
