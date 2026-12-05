@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --slate:#14334A; --slate2:#1E4A68; --ice:#A9D6E8; --ice-bg:#EDF3F6;
+  --line:#CBDEE8; --ink:#22303A; --muted:#5A7182; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--ice-bg);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:var(--slate2)}
+header.site-head{background:var(--slate);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:22px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--ice);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#DCEEF7;text-decoration:none;border-bottom:1px solid rgba(169,214,232,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:25px;line-height:1.5;color:var(--slate);margin:6px 0 12px}
+h2{font-size:19px;color:var(--slate);border-left:5px solid var(--ice);padding-left:10px;margin:28px 0 10px;line-height:1.5}
+h3{font-size:16.5px;color:var(--slate2);margin:20px 0 6px}
+p{margin:8px 0}
+.lead{font-size:16.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;color:var(--slate);margin-bottom:4px}
+.point-box ul{margin:4px 0 4px 18px;padding:0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ice);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--slate2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--slate);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;color:var(--ice);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:14.5px}
+table.fact-table th{background:var(--slate);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-space:nowrap}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--slate2);letter-spacing:.08em}
+.scene-card h3{margin:4px 0 6px;font-size:17px}
+.scene-card p{font-size:14.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0}
+.key-list li{margin:6px 0}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+footer{background:var(--slate);color:#DCEEF7;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#DCEEF7;text-decoration:none}
+footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
+</style>
+<title>服薬と介護の水｜サーバー水、ほんとのところ</title>
+<meta content="食後にすぐ水を注げることが服薬の飲み忘れを減らしたという声、介護の「名もなき家事」を減らす動線、白湯が続く理由を確かめます。医療用途には向かないことも明記します。" name="description"/>
+<link href="https://waterserver.nomaki.jp/scenes/medication/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="服薬と介護の水｜サーバー水、ほんとのところ" property="og:title"/>
+<meta content="食後にすぐ水を注げることが服薬の飲み忘れを減らしたという声、介護の「名もなき家事」を減らす動線、白湯が続く理由を確かめます。医療用途には向かないことも明記します。" property="og:description"/>
+<meta content="https://waterserver.nomaki.jp/scenes/medication/" property="og:url"/>
+<meta content="サーバー水、ほんとのところ" property="og:site_name"/></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../../">サーバー水、ほんとのところ</a></div>
+<div class="site-sub">ウォーターサーバーの売り文句を、生活の場面ごとに確かめる検証ノート</div>
+<nav>
+<a href="../../">トップ</a>
+<a href="../../measure/">検証の物差し</a>
+<a href="../../compare/">方式の比較</a>
+<a href="../../notfor/">向かない用途</a>
+<a href="../../about/">このサイトについて</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="食後にすぐ水を注げることが服薬の飲み忘れを減らしたという声、介護の「名もなき家事」を減らす動線、白湯が続く理由を確かめます。医療用途には向かないことも明記します。" data-page="medication" data-title="服薬と介護の水｜サーバー水、ほんとのところ">
+<h1>服薬と介護の水</h1>
+<p class="lead">薬は「水を取りに行くのが面倒で、つい後回し」になりがちです。食卓の近くにいつでも注げる水があると何が変わるのか、利用者の声から確かめます。</p>
+<div class="point-box">
+<div class="box-title">この場面で確かめること</div>
+<ul>
+<li>服薬の動線はどれだけ短くなるか</li>
+<li>介護する側の「水まわりの家事」は減るか</li>
+<li>白湯が続く、と言われる理由</li>
+</ul>
+</div>
+<h2>飲み忘れが減った、という声</h2>
+<div class="voice">
+<div class="voice-label">利用者の声</div>
+<p>「食後に薬を飲む時、すぐにお水をコップに注ぐ事ができるので飲み忘れることもなくなり助かっています。1日の水分補給量も以前より多くなりました」</p>
+<p class="voice-src">エブリィフレシャス公式サイトに掲載された利用者の声より（2026年3月22日投稿分、2026年12月5日確認）</p>
+</div>
+<p>服薬の場面でサーバーが効くのは、水の質よりも動線です。食卓から立って台所へ行き、水を用意して戻る、その一手間が消えると「後でいい」が起きにくくなります。夜中に目覚めたときに、音を立てず少量だけ注げることも、同じ動線の話です。</p>
+<h2>介護の「名もなき家事」</h2>
+<p>在宅介護を取り上げる記事では、家族の負担として「お茶を沸かして冷ます」「薬の水を準備する」といった、水まわりの小さな家事の積み重ねが挙げられています。喉の渇きを感じにくい高齢者の水分補給を支えるためにも、部屋の中にサーバーがあると夜間の水分補給や服薬がスムーズになる、という看護師の視点の指摘があります。もっとも、これは介護全般の負担を軽くする話であって、介護そのものを肩代わりするものではありません。</p>
+<h2>白湯は「続く仕組み」の話</h2>
+<p>白湯は本来、10分以上沸騰させたお湯を50℃前後まで冷まして作ります。忙しい朝にこの工程があると続かない、というのが正直なところです。サーバーでは温水と冷水を混ぜて適温をすぐ作れるため、「一回ごとに沸かさなくて楽」「だから続く」という声が複数あります。なお、白湯の健康への効果は個人の実感の域を出ないため、このサイトでは効能として扱いません。続くかどうかは、効果ではなく手間の問題として見ています。</p>
+<div class="warn">
+<div class="box-title">医療用途には向きません</div>
+<p>サーバーの水は無菌ではありません。メーカーの案内でも、医療・衛生用途は向かない用途に挙げられています。服薬の水として使うことと、医療行為に使うことは分けて考えてください。</p>
+</div>
+<div class="summary-box">
+<div class="box-title">この場面のまとめ</div>
+<p>服薬・介護の場面で効くのは「水の良さ」より「動線の短さ」です。食卓の近くに置けるか、夜に静かに使えるか。その2点が、この場面の物差しになります。</p>
+</div>
+<div class="rel-links">
+関連：<a href="../../scenes/elderly/">高齢の実家へのプレゼント</a><a href="../../measure/">検証の物差し</a><a href="../../notfor/">向かない用途・期待外れ集</a>
+</div>
+<ul class="src-list">
+<li>参考：エブリィフレシャス公式サイト 利用者の声（lite）</li>
+<li>参考：フレシャス公式サイト 利用者の声（Slat）</li>
+<li>参考：オーケンウォーター公式コラム（向かない用途の表）</li>
+</ul>
+<p class="checked-note">このページの内容は2026年12月5日時点の調査に基づきます。</p>
+</section>
+</main>
+<footer>
+<div class="foot-name">サーバー水、ほんとのところ</div>
+<nav>
+<a href="../../">トップ</a>
+<a href="../../scenes/milk/">夜中の調乳</a>
+<a href="../../scenes/elderly/">高齢の実家へ</a>
+<a href="../../scenes/medication/">服薬と介護</a>
+<a href="../../scenes/disaster/">断水・停電</a>
+<a href="../../scenes/cooking/">料理の下ごしらえ</a>
+<a href="../../measure/">検証の物差し</a>
+<a href="../../compare/">方式の比較</a>
+<a href="../../notfor/">向かない用途</a>
+<a href="../../about/">このサイトについて</a>
+</nav>
+<p>このサイトは、ウォーターサーバーの売り文句を生活の場面ごとに確かめる個人運営の検証ノートです。掲載情報は確認時点のもので、価格や仕様は変わることがあります。申し込みの前に、各メーカーの公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
