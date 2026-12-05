@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --slate:#14334A; --slate2:#1E4A68; --ice:#A9D6E8; --ice-bg:#EDF3F6;
+  --line:#CBDEE8; --ink:#22303A; --muted:#5A7182; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--ice-bg);color:var(--ink);line-height:1.85;font-size:16px}
+a{color:var(--slate2)}
+header.site-head{background:var(--slate);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:22px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--ice);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#DCEEF7;text-decoration:none;border-bottom:1px solid rgba(169,214,232,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:25px;line-height:1.5;color:var(--slate);margin:6px 0 12px}
+h2{font-size:19px;color:var(--slate);border-left:5px solid var(--ice);padding-left:10px;margin:28px 0 10px;line-height:1.5}
+h3{font-size:16.5px;color:var(--slate2);margin:20px 0 6px}
+p{margin:8px 0}
+.lead{font-size:16.5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;color:var(--slate);margin-bottom:4px}
+.point-box ul{margin:4px 0 4px 18px;padding:0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ice);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--slate2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--slate);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;color:var(--ice);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:14.5px}
+table.fact-table th{background:var(--slate);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-space:nowrap}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--slate2);letter-spacing:.08em}
+.scene-card h3{margin:4px 0 6px;font-size:17px}
+.scene-card p{font-size:14.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0}
+.key-list li{margin:6px 0}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+footer{background:var(--slate);color:#DCEEF7;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#DCEEF7;text-decoration:none}
+footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
+</style>
+<title>向かない用途・期待外れ集｜サーバー水、ほんとのところ</title>
+<meta content="加湿器、観賞魚、医療用途、自動製氷機はメーカー側も向かないと案内。カップ麺のぬるさ、電気代、ボトルの重さなど、期待外れだった声もまとめます。" name="description"/>
+<link href="https://waterserver.nomaki.jp/notfor/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="向かない用途・期待外れ集｜サーバー水、ほんとのところ" property="og:title"/>
+<meta content="加湿器、観賞魚、医療用途、自動製氷機はメーカー側も向かないと案内。カップ麺のぬるさ、電気代、ボトルの重さなど、期待外れだった声もまとめます。" property="og:description"/>
+<meta content="https://waterserver.nomaki.jp/notfor/" property="og:url"/>
+<meta content="サーバー水、ほんとのところ" property="og:site_name"/></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../">サーバー水、ほんとのところ</a></div>
+<div class="site-sub">ウォーターサーバーの売り文句を、生活の場面ごとに確かめる検証ノート</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../measure/">検証の物差し</a>
+<a href="../compare/">方式の比較</a>
+<a href="../notfor/">向かない用途</a>
+<a href="../about/">このサイトについて</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="加湿器、観賞魚、医療用途、自動製氷機はメーカー側も向かないと案内。カップ麺のぬるさ、電気代、ボトルの重さなど、期待外れだった声もまとめます。" data-page="notfor" data-title="向かない用途・期待外れ集｜サーバー水、ほんとのところ">
+<h1>向かない用途・期待外れ集</h1>
+<p class="lead">合う場面を見極める近道は、向かない用途を先に知ることです。メーカー側が向かないと案内している用途と、利用者の期待外れの声をまとめます。</p>
+<h2>メーカー側が「向かない」と案内している用途</h2>
+<table class="fact-table">
+<tr><th>用途</th><th>理由</th></tr>
+<tr><td>加湿器</td><td>塩素を含まないため雑菌が繁殖しやすい。加湿器メーカー各社は水道水を指定している。ミネラル分は超音波式で白い粉や水アカの原因にもなる</td></tr>
+<tr><td>観賞魚</td><td>ミネラルバランスが魚種に合わない可能性がある</td></tr>
+<tr><td>医療・衛生用途</td><td>無菌ではないため、感染のリスクがある</td></tr>
+<tr><td>煮沸が必要な場面</td><td>温水80〜90℃では殺菌が不十分</td></tr>
+<tr><td>長時間の常温保存</td><td>塩素を含まないため、汲み置きでは雑菌が増えやすい</td></tr>
+<tr><td>冷蔵庫の自動製氷機</td><td>塩素を含まない水は製氷機の中で雑菌が増えやすく、相性が悪いとされる。氷は製氷皿で作る前提</td></tr>
+</table>
+<h2>期待外れの声</h2>
+<div class="voice">
+<div class="voice-label">温度への期待外れ</div>
+<p>「カップラーメンを作ろうとしたら、お湯の温度が低くて麺が硬いままだった。結局、電気ケトルで沸かし直す二度手間」「料理に使うには温度が中途半端。100度の熱湯が出ると思っていたので期待外れ」</p>
+<p class="voice-src">GMO顧客満足度ランキングのコラム（利用者口コミの分析）より（2026年12月5日確認）</p>
+</div>
+<div class="voice">
+<div class="voice-label">お金と手間への期待外れ</div>
+<p>水代以外の電気代が月1,000円近く上がったという声、購入ノルマに追われる感覚、夜中の稼働音やボトルの音、そして12kgボトルの交換の重さが、やめた理由の上位に並びます。水の消費が少ない家庭では、使い切れずに余らせる例もあります。</p>
+<p class="voice-src">GMO顧客満足度ランキングのコラム、ウォーターサーバー利用者アンケート（2022年8月実施・50人）より</p>
+</div>
+<h2>ペットの水にも条件がある</h2>
+<p>ペットに与える水は、硬度60mg/L未満の軟水が基準とされ、硬水は尿路結石のリスクが指摘されています。冷水（5〜10℃）をそのまま与えると下痢や体調不良の恐れがあるため、常温に戻してから、というのが案内されている使い方です。「サーバーの水なら何でもペットに良い」ではありません。</p>
+<div class="summary-box">
+<div class="box-title">このページのまとめ</div>
+<p>向かない用途の多くは、「塩素を含まない」「100℃にはならない」という、サーバーの水の性質そのものから来ています。性質を知れば、合う場面は自然と絞れます。</p>
+</div>
+<div class="rel-links">
+関連：<a href="../measure/">検証の物差し</a><a href="../compare/">方式の比較</a><a href="../">場面から探す（トップ）</a>
+</div>
+<ul class="src-list">
+<li>参考：オーケンウォーター公式コラム（向かない用途の表）</li>
+<li>参考：GMO顧客満足度ランキング コラム「ウォーターサーバーをやめた理由」</li>
+<li>参考：加湿器の水に関する解説記事</li>
+<li>参考：ペット向けウォーターサーバーのまとめ（beClear）</li>
+</ul>
+<p class="checked-note">このページの内容は2026年12月5日時点の調査に基づきます。</p>
+</section>
+</main>
+<footer>
+<div class="foot-name">サーバー水、ほんとのところ</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../scenes/milk/">夜中の調乳</a>
+<a href="../scenes/elderly/">高齢の実家へ</a>
+<a href="../scenes/medication/">服薬と介護</a>
+<a href="../scenes/disaster/">断水・停電</a>
+<a href="../scenes/cooking/">料理の下ごしらえ</a>
+<a href="../measure/">検証の物差し</a>
+<a href="../compare/">方式の比較</a>
+<a href="../notfor/">向かない用途</a>
+<a href="../about/">このサイトについて</a>
+</nav>
+<p>このサイトは、ウォーターサーバーの売り文句を生活の場面ごとに確かめる個人運営の検証ノートです。掲載情報は確認時点のもので、価格や仕様は変わることがあります。申し込みの前に、各メーカーの公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
