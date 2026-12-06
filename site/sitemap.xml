@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://waterserver.nomaki.jp/</loc></url>
+  <url><loc>https://waterserver.nomaki.jp/check/</loc></url>
   <url><loc>https://waterserver.nomaki.jp/scenes/milk/</loc></url>
   <url><loc>https://waterserver.nomaki.jp/scenes/elderly/</loc></url>
   <url><loc>https://waterserver.nomaki.jp/scenes/medication/</loc></url>
