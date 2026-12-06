@@ -61,6 +61,25 @@ table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-spac
 .src-list{font-size:13px;color:var(--muted);margin-top:20px}
 .src-list li{margin:3px 0}
 .checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+.check-entry{background:var(--slate);color:#fff;border-radius:12px;padding:18px;margin:0 0 20px}
+.check-entry .ce-title{font-size:19px;font-weight:700;line-height:1.55}
+.check-entry p{font-size:14.5px;color:#DCEEF7;margin:8px 0 14px}
+.check-entry-btn{display:inline-block;background:var(--ice);color:var(--slate);font-weight:700;text-decoration:none;padding:11px 22px;border-radius:8px}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.diag-progress{font-size:13px;font-weight:700;color:var(--slate2)}
+.diag-bar{display:block;height:8px;background:var(--ice-bg);border:1px solid var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.diag-bar-fill{display:block;height:100%;width:0;background:var(--slate2)}
+.diag-q{font-size:18px;font-weight:700;color:var(--slate);line-height:1.6;margin:8px 0 14px}
+.diag-opts{display:grid;gap:10px}
+.diag-opt{display:block;width:100%;text-align:left;font-size:16.5px;font-family:inherit;line-height:1.6;padding:14px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.diag-opt:active{border-color:var(--slate2);background:#E3F0F7}
+.diag-back{margin-top:14px;background:none;border:none;color:var(--slate2);font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px 0}
+.diag-verdict{font-size:20px;font-weight:700;color:var(--slate);line-height:1.55;margin:4px 0 10px}
+.diag-note{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:14px 0}
+.diag-note .box-title{font-weight:700;color:var(--slate);margin-bottom:4px}
+.diag-links{margin:14px 0}
+.diag-links a{display:block;background:var(--slate);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:10px;margin:8px 0;text-align:center}
+.diag-restart{display:inline-block;margin-top:10px;background:#fff;border:2px solid var(--line);color:var(--slate2);font-size:15px;font-family:inherit;font-weight:700;padding:10px 20px;border-radius:8px;cursor:pointer}
 footer{background:var(--slate);color:#DCEEF7;padding:20px 16px 26px;margin-top:10px}
 footer .foot-name{font-weight:700;color:#fff}
 footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
@@ -81,6 +100,7 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <div class="site-sub">ウォーターサーバーの売り文句を、生活の場面ごとに確かめる検証ノート</div>
 <nav>
 <a href="../../">トップ</a>
+<a href="../../check/">切り分け診断</a>
 <a href="../../measure/">検証の物差し</a>
 <a href="../../compare/">方式の比較</a>
 <a href="../../notfor/">向かない用途</a>
@@ -116,6 +136,8 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <p>つまり高齢の親向けでは、機種の性能よりも先に「交換の方式」と「操作の単純さ」が適性を決めます。上置きで12kgを持ち上げる方式は条件が厳しく、下置き、軽量ボトル（7.2Lの例があります）、あるいは交換自体がない浄水型という順で負担は下がります。方式の違いは<a href="../../compare/">方式の比較</a>で表にしています。</p>
 <h2>見守りの観点</h2>
 <p>高齢者は喉の渇きを感じにくく、脱水が体調悪化につながりやすいことが、介護を取り上げる記事で指摘されています。手の届く場所にいつでも飲める水があることは、「飲んでほしい」と声をかける以外の、環境側の手当てになります。ただし、水分補給の記録や体調管理そのものをサーバーが担うわけではありません。</p>
+<h2>最後の一手間は、サービスで解ける場合がある</h2>
+<p>贈る側が一番心配するのは、届いたあとの設置と、最初のボトルを機械にセットする最後の一手間かもしれません。会社によっては、水を玄関先に届けるだけでなく、設置場所まで運んで、サーバーの設置まで代行するサービスを用意しています。たとえばプレミアムウォーターには、設置業者が訪問してサーバーの設置と梱包材の回収を行う「有料設置サービス」（8,800円・税込）があります（2026年12月6日に公式ページで確認）。単身赴任で家を空ける人が、残る家族のためにこうしたサービスを手配しておく、という使い方も考えられます。贈る前に、設置の代行があるか、料金はいくらかを、会社の公式ページで確かめてください。</p>
 <div class="summary-box">
 <div class="box-title">この場面のまとめ</div>
 <p>プレゼントするなら、順番は「交換がないか、あっても軽いか」「操作が単純か」「温水の温度」が先です。機種名から入らず、方式から選んでください。</p>
@@ -126,6 +148,7 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <ul class="src-list">
 <li>参考：エブリィフレシャス公式サイト 利用者の声（mini）</li>
 <li>参考：GMO顧客満足度ランキング コラム「ウォーターサーバーをやめた理由」</li>
+<li>参考：プレミアムウォーター公式サイト（有料設置サービス）</li>
 </ul>
 <p class="checked-note">このページの内容は2026年12月5日時点の調査に基づきます。</p>
 </section>
@@ -134,6 +157,7 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <div class="foot-name">サーバー水、ほんとのところ</div>
 <nav>
 <a href="../../">トップ</a>
+<a href="../../check/">切り分け診断</a>
 <a href="../../scenes/milk/">夜中の調乳</a>
 <a href="../../scenes/elderly/">高齢の実家へ</a>
 <a href="../../scenes/medication/">服薬と介護</a>
