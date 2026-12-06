@@ -61,6 +61,25 @@ table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-spac
 .src-list{font-size:13px;color:var(--muted);margin-top:20px}
 .src-list li{margin:3px 0}
 .checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+.check-entry{background:var(--slate);color:#fff;border-radius:12px;padding:18px;margin:0 0 20px}
+.check-entry .ce-title{font-size:19px;font-weight:700;line-height:1.55}
+.check-entry p{font-size:14.5px;color:#DCEEF7;margin:8px 0 14px}
+.check-entry-btn{display:inline-block;background:var(--ice);color:var(--slate);font-weight:700;text-decoration:none;padding:11px 22px;border-radius:8px}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.diag-progress{font-size:13px;font-weight:700;color:var(--slate2)}
+.diag-bar{display:block;height:8px;background:var(--ice-bg);border:1px solid var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.diag-bar-fill{display:block;height:100%;width:0;background:var(--slate2)}
+.diag-q{font-size:18px;font-weight:700;color:var(--slate);line-height:1.6;margin:8px 0 14px}
+.diag-opts{display:grid;gap:10px}
+.diag-opt{display:block;width:100%;text-align:left;font-size:16.5px;font-family:inherit;line-height:1.6;padding:14px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.diag-opt:active{border-color:var(--slate2);background:#E3F0F7}
+.diag-back{margin-top:14px;background:none;border:none;color:var(--slate2);font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px 0}
+.diag-verdict{font-size:20px;font-weight:700;color:var(--slate);line-height:1.55;margin:4px 0 10px}
+.diag-note{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:14px 0}
+.diag-note .box-title{font-weight:700;color:var(--slate);margin-bottom:4px}
+.diag-links{margin:14px 0}
+.diag-links a{display:block;background:var(--slate);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:10px;margin:8px 0;text-align:center}
+.diag-restart{display:inline-block;margin-top:10px;background:#fff;border:2px solid var(--line);color:var(--slate2);font-size:15px;font-family:inherit;font-weight:700;padding:10px 20px;border-radius:8px;cursor:pointer}
 footer{background:var(--slate);color:#DCEEF7;padding:20px 16px 26px;margin-top:10px}
 footer .foot-name{font-weight:700;color:#fff}
 footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
@@ -81,6 +100,7 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <div class="site-sub">ウォーターサーバーの売り文句を、生活の場面ごとに確かめる検証ノート</div>
 <nav>
 <a href="../">トップ</a>
+<a href="../check/">切り分け診断</a>
 <a href="../measure/">検証の物差し</a>
 <a href="../compare/">方式の比較</a>
 <a href="../notfor/">向かない用途</a>
@@ -118,6 +138,7 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <div class="foot-name">サーバー水、ほんとのところ</div>
 <nav>
 <a href="../">トップ</a>
+<a href="../check/">切り分け診断</a>
 <a href="../scenes/milk/">夜中の調乳</a>
 <a href="../scenes/elderly/">高齢の実家へ</a>
 <a href="../scenes/medication/">服薬と介護</a>
