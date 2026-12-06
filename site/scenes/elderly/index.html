@@ -51,11 +51,14 @@ table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-spac
 @media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
 .scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .scene-card .scene-num{font-size:12px;font-weight:700;color:var(--slate2);letter-spacing:.08em}
-.scene-card h3{margin:4px 0 6px;font-size:20px}
+.scene-card .scene-en{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.14em;margin-left:6px}
+.scene-card .card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.scene-card .card-head-text{min-width:0}
+.scene-card h3{margin:3px 0 0;font-size:20px;line-height:1.4}
 .scene-card p{font-size:15.5px;margin:4px 0}
 .scene-card a{font-weight:700}
 .scene-card a::before{content:"▶ ";color:var(--slate2);font-size:.82em}
-.scene-card .card-icon{display:block;width:112px;height:112px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:2px 0 8px}
+.scene-card .card-icon{display:block;width:88px;height:88px;flex:0 0 auto;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:0}
 .scene-hero-icon{margin:10px 0 16px}
 .mini-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
 @media(min-width:640px){.mini-grid{grid-template-columns:repeat(3,1fr)}}
