@@ -55,6 +55,12 @@ table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-spac
 .scene-card a::before{content:"▶ ";color:var(--slate2);font-size:.82em}
 .scene-card .card-icon{display:block;width:112px;height:112px;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:2px 0 8px}
 .scene-hero-icon{margin:10px 0 16px}
+.mini-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.mini-grid{grid-template-columns:repeat(3,1fr)}}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.mini-card .mini-icon{display:block;width:44px;height:44px;margin:0 auto 8px}
+.mini-card .mini-title{font-weight:800;font-size:18px;color:var(--slate);margin:2px 0 6px}
+.mini-card p{font-size:14.5px;margin:4px 0;text-align:left}
 .scene-hero-icon img{display:block;width:200px;max-width:60%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0;list-style:none}
 .key-list li{margin:6px 0;position:relative;padding-left:31px}
@@ -177,7 +183,25 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <li>加湿器には<strong>水道水がメーカー指定</strong>。塩素を含まないサーバーの水は、かえって向きません。</li>
 </ul>
 <h2>ほかにも見つかった場面</h2>
-<p>調査では、上の5場面のほかにも「あって助かった」という声がありました。子どもが自分で水を注ぐようになり、親が都度対応しなくて済むようになったという声。猫のドライフードを温水でふやかして水分補給に使うという使い方（ただし水は軟水を常温に戻して、という注意つき）。夜中に目覚めたとき、音を立てずに一杯だけ水やスープを用意できるという声。場面は、探せばまだ増えそうです。</p>
+<p>調査では、上の5場面のほかにも「あって助かった」という声がありました。</p>
+<div class="mini-grid">
+<article class="mini-card">
+<svg aria-hidden="true" class="mini-icon" fill="none" stroke="#1E4A68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M6 3h12l-1.2 17a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 3z"></path><path d="M6.8 9h10.4"></path></svg>
+<div class="mini-title">子どもが自分で注げる</div>
+<p>子どもが自分で水を注ぐようになり、親が都度対応しなくて済むようになった、という声があります。</p>
+</article>
+<article class="mini-card">
+<svg aria-hidden="true" class="mini-icon" fill="none" stroke="#1E4A68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><circle cx="12" cy="13" r="6.2"></circle><path d="M7.2 8.6L6.4 4.8l3.4 2M16.8 8.6l.8-3.8-3.4 2"></path><circle cx="9.8" cy="12.6" fill="#1E4A68" r=".4"></circle><circle cx="14.2" cy="12.6" fill="#1E4A68" r=".4"></circle><path d="M4.6 14.6l3 1M19.4 14.6l-3 1"></path></svg>
+<div class="mini-title">猫の水分補給に</div>
+<p>猫のドライフードを温水でふやかして水分補給に使う、という使い方。ただし水は軟水を常温に戻して、という注意つきです。</p>
+</article>
+<article class="mini-card">
+<svg aria-hidden="true" class="mini-icon" fill="none" stroke="#1E4A68" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path></svg>
+<div class="mini-title">夜中に、静かに一杯</div>
+<p>夜中に目覚めたとき、音を立てずに一杯だけ水やスープを用意できる、という声があります。</p>
+</article>
+</div>
+<p>場面は、探せばまだ増えそうです。</p>
 <p class="checked-note">掲載内容は2026年12月5日時点の調査（メーカー公表情報、メーカー公式サイトに掲載された利用者の声、個人ブログ・専門家の記事）に基づきます。詳しい出どころは各ページ末尾に記しています。</p>
 </section>
 </main>
