@@ -45,6 +45,8 @@ table.fact-table{width:100%;border-collapse:collapse;background:var(--card);marg
 table.fact-table th{background:var(--slate);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
 table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
 table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-space:nowrap}
+.model-photo{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:8px}
+.model-photo img{display:block;width:100%;height:150px;object-fit:contain}
 .card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
 @media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
 .scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
@@ -138,7 +140,7 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <p>回答はこのページの中だけで処理され、どこにも送信されません。</p>
 <noscript><p>診断はJavaScriptで動きます。お使いの環境で動かない場合は、<a href="../">場面から探す（トップ）</a>から各場面のページを直接ご覧ください。</p></noscript>
 <div class="rel-links">
-関連：<a href="../">場面から探す（トップ）</a><a href="../compare/">方式の比較</a><a href="../notfor/">向かない用途・期待外れ集</a>
+関連：<a href="../">場面から探す（トップ）</a><a href="../compare/">方式の比較</a><a href="../notfor/">メーカーが案内する向かない用途など</a>
 </div>
 <p class="checked-note">この診断は、暮らしの条件から向き・不向きを切り分ける目安です。機種ごとの仕様や料金は、各社の公式ページで確認してください。</p>
 <script>
@@ -237,7 +239,7 @@ h+='<div class="diag-verdict">結果：今のあなたには、向いていま�
 h+='<p>聞いた条件の範囲では、サーバーが肩代わりできる作業が、今の暮らしには見当たりませんでした。電気ケトルと水道水で足りているなら、そのままで十分です。無理に置くものではありません。</p>';
 h+='<p>ただ、ウォーターサーバーは一生使い続ける道具ではありません。赤ちゃんのミルク期だけ、親の介護の間だけ、というように、暮らしの時期に合わせて使うものです。今のあなたには必要ないかもしれませんが、この先、暮らしが変われば、あなたの生活を豊かにしたり、不安材料を少しでも和らげてくれる可能性はあります。また縁があるときに、検討してみてください。</p>';
 h+='<p>そして、あなたに必要なくても、周りで必要な人がいるかもしれません。足腰が弱ってきた親御さん、子育てで手いっぱいの方、単身赴任で家族を残してきた方。そういう人には、この知識が役に立つことがあります。必要な人がいたら、持ち帰って勧めてあげてください。</p>';
-links+='<a href="../notfor/">向かない用途・期待外れ集を見る</a>';
+links+='<a href="../notfor/">メーカーが案内する向かない用途などを見る</a>';
 }
 if(links){h+='<div class="diag-links">'+links+'</div>';}
 h+='<button class="diag-restart" id="diag-restart-btn" type="button">最初からやり直す</button>';
