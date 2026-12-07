@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --slate:#14334A; --slate2:#1E4A68; --ice:#A9D6E8; --ice-bg:#EDF3F6;
+  --line:#CBDEE8; --ink:#22303A; --muted:#5A7182; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--ice-bg);color:var(--ink);line-height:1.85;font-size:17px}
+a{color:var(--slate2)}
+header.site-head{background:var(--slate);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:25px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--ice);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#DCEEF7;text-decoration:none;border-bottom:1px solid rgba(169,214,232,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+.top-banner{margin:0 0 18px}
+.top-banner img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:clamp(28px,6.4vw,35px);font-weight:900;line-height:1.45;color:var(--slate);margin:6px 0 12px}
+h2{font-size:23px;font-weight:900;color:var(--slate);border-left:5px solid var(--ice);padding-left:10px;margin:30px 0 12px;line-height:1.5}
+h3{font-size:19px;font-weight:800;color:var(--slate2);margin:22px 0 8px}
+p{margin:8px 0}
+.lead{font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;font-size:18px;color:var(--slate);margin-bottom:4px}
+.point-box ul{margin:4px 0;padding:0;list-style:none}
+.point-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ice);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--slate2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;font-size:18px;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--slate);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;font-size:19px;color:var(--ice);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:15.5px}
+table.fact-table th{background:var(--slate);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-space:nowrap}
+.model-photo{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:8px}
+.model-photo img{display:block;width:100%;height:150px;object-fit:contain}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--slate2);letter-spacing:.08em}
+.scene-card .scene-en{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.14em;margin-left:6px}
+.scene-card .card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.scene-card .card-head-text{min-width:0}
+.scene-card h3{margin:3px 0 0;font-size:20px;line-height:1.4}
+.scene-card p{font-size:15.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.scene-card a::before{content:"▶ ";color:var(--slate2);font-size:.82em}
+.scene-card .card-icon{display:block;width:88px;height:88px;flex:0 0 auto;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:0}
+.scene-hero-icon{margin:10px 0 16px}
+.mini-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.mini-grid{grid-template-columns:repeat(3,1fr)}}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.mini-card .mini-icon{display:block;width:44px;height:44px;margin:0 auto 8px}
+.mini-card .mini-title{font-weight:800;font-size:18px;color:var(--slate);margin:2px 0 6px}
+.mini-card p{font-size:14.5px;margin:4px 0;text-align:left}
+.hl{background:linear-gradient(transparent 58%, #F9E27A 58%);padding:0 2px;font-weight:700}
+.u-line{text-decoration:underline;text-decoration-color:var(--ice);text-decoration-thickness:3px;text-underline-offset:3px;font-weight:700}
+.scene-hero-icon img{display:block;width:200px;max-width:60%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0;list-style:none}
+.key-list li{margin:6px 0;position:relative;padding-left:31px}
+.key-list li::before,.point-box ul li::before,.diag-check::before,.diag-note .box-title::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231E4A68'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23A9D6E8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+.search-form{margin:16px 0}
+.search-input{display:block;width:100%;font-size:17px;font-family:inherit;line-height:1.6;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.search-btn{display:block;margin:12px auto 0;font-size:17px;font-family:inherit;font-weight:700;padding:12px 28px;border:none;border-radius:10px;background:var(--slate);color:#fff;cursor:pointer}
+.search-list{list-style:none;margin:14px 0;padding:0}
+.search-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.search-list li a{font-weight:700;font-size:18px}
+.search-list li p{font-size:15px;margin:4px 0 0}
+.check-entry{background:var(--slate);color:#fff;border-radius:12px;padding:18px;margin:0 0 20px}
+.check-entry .ce-title{font-size:clamp(22px,5.6vw,27px);font-weight:900;line-height:1.55}
+.check-entry p{font-size:16px;color:#DCEEF7;margin:8px 0 14px}
+.check-entry-btn{display:block;text-align:center;background:var(--ice);color:var(--slate);font-size:18px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.diag-progress{font-size:14px;font-weight:700;color:var(--slate2)}
+.diag-bar{display:block;height:8px;background:var(--ice-bg);border:1px solid var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.diag-bar-fill{display:block;height:100%;width:0;background:var(--slate2)}
+.diag-q{font-size:21px;font-weight:900;color:var(--slate);line-height:1.6;margin:8px 0 14px}
+.diag-opts{display:grid;gap:10px}
+.diag-opt{display:block;width:100%;text-align:left;font-size:18px;font-family:inherit;line-height:1.6;padding:15px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.diag-opt:active{border-color:var(--slate2);background:#E3F0F7}
+.diag-back{margin-top:14px;background:none;border:none;color:var(--slate2);font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px 0}
+.diag-verdict{font-size:clamp(23px,6vw,28px);font-weight:900;color:var(--slate);line-height:1.55;margin:4px 0 10px}
+.diag-note{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:14px 0}
+.diag-note .box-title{font-weight:700;font-size:18px;color:var(--slate);margin-bottom:4px}
+.diag-links{margin:14px 0}
+.diag-links a{display:block;background:var(--slate);color:#fff;text-decoration:none;font-size:17px;font-weight:700;padding:13px 16px;border-radius:10px;margin:8px 0;text-align:center}
+.diag-restart{display:block;width:fit-content;margin:10px auto 0;background:#fff;border:2px solid var(--line);color:var(--slate2);font-size:16px;font-family:inherit;font-weight:700;padding:10px 20px;border-radius:8px;cursor:pointer}
+.diag-opt{display:flex;align-items:center;gap:14px}
+.diag-opt-icon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--ice-bg);border:1.5px solid var(--ice);display:flex;align-items:center;justify-content:center;color:var(--slate2)}
+.diag-opt-icon svg{width:27px;height:27px;display:block}
+.diag-opt-icon.is-none{color:#8AA5B5}
+.diag-opt-label{flex:1}
+.diag-stars{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 0 6px}
+.diag-stars-label{font-weight:700;font-size:16px;color:var(--slate)}
+.diag-stars-marks{font-size:27px;letter-spacing:3px;line-height:1.1;color:var(--slate2)}
+.diag-stars-marks .off{color:var(--line)}
+.diag-stars-num{font-size:14px;font-weight:700;color:var(--muted)}
+.diag-stars-note{font-size:15.5px;color:var(--slate2);margin:0 0 10px}
+.diag-check{position:relative;padding-left:31px}
+.diag-note .box-title{position:relative;padding-left:31px}
+footer{background:var(--slate);color:#DCEEF7;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#DCEEF7;text-decoration:none}
+footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
+@media(max-width:640px){
+  table.fact-table{font-size:14px}
+  table.fact-table th,table.fact-table td{padding:7px 8px}
+  table.fact-table tr td:first-child{white-space:normal}
+}
+</style>
+<title>切り分け診断｜サーバー水、ほんとのところ</title>
+<meta content="タップだけで答える8つの質問で、ウォーターサーバーがあなたの暮らしに向いているかを切り分けます。赤ちゃん、介護、住まいの階数、12kgボトルの交換、防災の備え。向いていないという結論も正直に出し、形を選べば向いている場合の出口も示します。" name="description"/>
+<link href="https://waterserver.nomaki.jp/check/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="切り分け診断｜サーバー水、ほんとのところ" property="og:title"/>
+<meta content="タップだけで答える8つの質問で、ウォーターサーバーがあなたの暮らしに向いているかを切り分けます。赤ちゃん、介護、住まいの階数、12kgボトルの交換、防災の備え。向いていないという結論も正直に出し、形を選べば向いている場合の出口も示します。" property="og:description"/>
+<meta content="https://waterserver.nomaki.jp/check/" property="og:url"/>
+<meta content="サーバー水、ほんとのところ" property="og:site_name"/></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../">サーバー水、ほんとのところ</a></div>
+<div class="site-sub">ウォーターサーバーの売り文句を、生活の場面ごとに確かめる検証ノート</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../check/">切り分け診断</a>
+<a href="../measure/">検証の物差し</a>
+<a href="../compare/">方式の比較</a>
+<a href="../notfor/">向かない用途</a>
+<a href="../faq/">よくある質問</a>
+<a href="../search/">サイト内検索</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../about/">このサイトについて</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="タップだけで答える8つの質問で、ウォーターサーバーがあなたの暮らしに向いているかを切り分けます。赤ちゃん、介護、住まいの階数、12kgボトルの交換、防災の備え。向いていないという結論も正直に出し、形を選べば向いている場合の出口も示します。" data-page="check" data-title="切り分け診断｜サーバー水、ほんとのところ">
+<h1>切り分け診断：あなたにウォーターサーバーは向いているか</h1>
+<p class="lead">質問は8つ、タップだけで進みます。聞くのは好みではなく、暮らしの条件です。赤ちゃん、介護、住まいの階数、ボトルの交換、防災の備え。条件が合わなければ、「今は向いていない」という結果も正直に出します。</p>
+<div class="diag" id="diag">
+<div class="diag-progress" id="diag-progress"><span id="diag-progress-text">質問 1 / 8</span><span class="diag-bar"><span class="diag-bar-fill"></span></span></div>
+<div id="diag-body">
+<div class="diag-q">家に赤ちゃんがいる、または生まれる予定がありますか</div>
+<div class="diag-opts"><button class="diag-opt" data-k="baby" data-v="yes" type="button"><span class="diag-opt-icon"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M10.6 8V6.1c0-.7.4-1.1.8-1.7.3-.5.9-.5 1.2 0 .4.6.8 1 .8 1.7V8"></path><path d="M8.3 8h7.4l-.8 11.2a2.3 2.3 0 0 1-2.3 2.1H11.4a2.3 2.3 0 0 1-2.3-2.1L8.3 8z"></path><path d="M11 12.5h2M11 16h2"></path></svg></span><span class="diag-opt-label">ある</span></button><button class="diag-opt" data-k="baby" data-v="no" type="button"><span class="diag-opt-icon is-none"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.2"></circle><path d="M7.5 12h9"></path></svg></span><span class="diag-opt-label">ない</span></button></div>
+</div>
+<div id="diag-result" style="display:none"><p>質問に答えると、ここに結果が表示されます。</p></div>
+</div>
+<p>回答はこのページの中だけで処理され、どこにも送信されません。</p>
+<noscript><p>診断はJavaScriptで動きます。お使いの環境で動かない場合は、次の各場面のページから直接ご覧ください。</p><p><a href="../scenes/milk/">夜中の調乳</a> ／ <a href="../scenes/elderly/">高齢の実家へ</a> ／ <a href="../scenes/medication/">服薬と介護</a> ／ <a href="../scenes/disaster/">断水・停電</a> ／ <a href="../scenes/cooking/">料理の下ごしらえ</a></p></noscript>
+<div class="rel-links">
+関連：<a href="../">場面から探す（トップ）</a><a href="../compare/">方式の比較</a><a href="../notfor/">メーカーが案内する向かない用途など</a>
+</div>
+<p class="checked-note">この診断は、暮らしの条件から向き・不向きを切り分ける目安です。機種ごとの仕様や料金は、各社の公式ページで確認してください。</p>
+<script>
+var QUESTIONS=[
+{key:'baby',text:'家に赤ちゃんがいる、または生まれる予定がありますか',opts:[['yes','ある','baby'],['no','ない','none']]},
+{key:'care',text:'服薬や介護で、決まった時間にお湯や水が要る人がいますか',opts:[['yes','いる','pill'],['no','いない','none']]},
+{key:'elderly',text:'高齢の家族と暮らしている、または高齢の親にサーバーを贈りたいと思っていますか',opts:[['yes','当てはまる','gift'],['no','当てはまらない','none']]},
+{key:'floor',text:'住まいの形に近いのはどれですか',opts:[['low','戸建て・低層階（2階まで）','house'],['elev','エレベーターのある建物','building'],['stairs','エレベーターのない3階以上','stairs']]},
+{key:'bottle',text:'約12kgの水ボトルを持ち上げて交換する作業を、無理なくできる人が家にいますか',opts:[['ok','いる','bottle'],['hard','難しい・不安がある','weight']]},
+{key:'cooking',text:'料理やお茶・コーヒーで、お湯を使うことが多いですか',opts:[['yes','多い','cup'],['no','多くない','none']]},
+{key:'disaster',text:'停電や断水のときの、水の備えが気になりますか',opts:[['yes','気になる','shield'],['no','あまり気にならない','none']]},
+{key:'region',text:'お住まいの地方はどこですか',opts:[['hokkaido','北海道','pin'],['tohoku','東北','pin'],['kanto','関東','pin'],['chubu','中部','pin'],['kinki','近畿','pin'],['chugoku-shikoku','中国・四国','pin'],['kyushu-okinawa','九州・沖縄','pin']]}
+];
+var ICONS={
+baby:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 8V6.1c0-.7.4-1.1.8-1.7.3-.5.9-.5 1.2 0 .4.6.8 1 .8 1.7V8"/><path d="M8.3 8h7.4l-.8 11.2a2.3 2.3 0 0 1-2.3 2.1H11.4a2.3 2.3 0 0 1-2.3-2.1L8.3 8z"/><path d="M11 12.5h2M11 16h2"/></svg>',
+pill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="8.6" width="13" height="6.8" rx="3.4" transform="rotate(-45 9.7 12)"/><path d="M7.3 9.6l4.8 4.8"/><circle cx="17.2" cy="17.2" r="3.6"/><path d="M14.9 17.2h4.6"/></svg>',
+gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5h16V21H4z"/><path d="M3 6.8h18v3.7H3z"/><path d="M12 6.8V21"/><path d="M12 6.8c-3.4 0-4.6-1-4.6-2.3 0-1.4 1.4-2.1 2.6-1.5C11.3 3.7 12 6.8 12 6.8zM12 6.8c3.4 0 4.6-1 4.6-2.3 0-1.4-1.4-2.1-2.6-1.5C12.7 3.7 12 6.8 12 6.8z"/></svg>',
+house:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2L12 4l8 7.2"/><path d="M6.2 9.3V20h11.6V9.3"/><path d="M10 20v-5h4v5"/></svg>',
+building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12V20.5H6z"/><path d="M3.5 20.5h17"/><path d="M9.8 14.5V8.8M8.2 10.6l1.6-1.9 1.6 1.9"/><path d="M14.2 8.8v5.7M12.6 12.7l1.6 1.9 1.6-1.9"/></svg>',
+stairs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h4.2v-4.2h4.3V12h4.3V7.8H20V3.5"/></svg>',
+bottle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v2.8l1.3 2.2v10.5a2.5 2.5 0 0 1-2.5 2.5H11.2a2.5 2.5 0 0 1-2.5-2.5V8L10 5.8V3z"/><path d="M8.7 13.5c1.1-.9 2.2-.9 3.3 0s2.2.9 3.3 0"/></svg>',
+weight:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14.8" r="5.8"/><path d="M8.8 10.8a4.4 4.4 0 0 1 6.4 0"/><path d="M10.2 15.8h3.6"/></svg>',
+cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5h11V16a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-5.5z"/><path d="M16 11.5h1.3a2.7 2.7 0 0 1 0 5.4H16"/><path d="M8.8 3.2c0 1.1-.9 1.5-.9 2.6M12.8 3.2c0 1.1-.9 1.5-.9 2.6"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.4v5.4c0 4.6-2.9 7.9-7 9.7-4.1-1.8-7-5.1-7-9.7V5.4L12 3z"/><path d="M12 8.2c1.7 2.1 2.6 3.5 2.6 4.8a2.6 2.6 0 1 1-5.2 0c0-1.3.9-2.7 2.6-4.8z"/></svg>',
+pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2S5.8 15.9 5.8 10.6a6.2 6.2 0 1 1 12.4 0c0 5.3-6.2 10.6-6.2 10.6z"/><circle cx="12" cy="10.5" r="2.3"/></svg>',
+none:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M7.5 12h9"/></svg>'
+};
+var SCENES={
+milk:{url:'../scenes/milk/',link:'夜中の調乳の場面を見る',reason:'赤ちゃんのミルク作りは、夜中に何度もお湯が要る作業です。沸かして冷ます手間がなくなる意味が大きい場面です。'},
+medication:{url:'../scenes/medication/',link:'服薬と介護の水の場面を見る',reason:'服薬や介護の水は、決まった時間にすぐ用意できることが効きます。食後の服薬や白湯の習慣を、モノの側で支えられます。'},
+elderly:{url:'../scenes/elderly/',link:'高齢の実家へのプレゼントの場面を見る',reason:'高齢の家族の暮らしでは、重い水の運搬と、やかんでお湯を沸かす火の管理が消えることが助けになります。'}
+};
+var REGION_FACTS={
+hokkaido:'北海道では、2018年の北海道胆振東部地震のときに、停電や断水が広い範囲で起きました。',
+tohoku:'東北では、2011年の東日本大震災のときに、断水が長引いた地域がありました。',
+chubu:'中部では、2024年の能登半島地震のときに、断水の復旧に時間がかかった地域がありました。',
+'kyushu-okinawa':'九州では、2016年の熊本地震のときに、断水が長引いた地域がありました。'
+};
+var step=0;
+var answers={};
+function diagnose(a){
+var scenes=[];
+if(a.baby==='yes'){scenes.push('milk');}
+if(a.care==='yes'){scenes.push('medication');}
+if(a.elderly==='yes'){scenes.push('elderly');}
+var burden=false;
+if(a.floor==='stairs'){burden=true;}
+if(a.bottle==='hard'){burden=true;}
+var soft=false;
+if(a.cooking==='yes'){soft=true;}
+if(a.disaster==='yes'){soft=true;}
+var type='c';
+if(scenes.length){
+if(burden){type='ab';}else{type='a';}
+}else if(burden||soft){type='b';}
+return {type:type,scenes:scenes,burden:burden,soft:soft};
+}
+function burdenNote(){
+return '<div class="diag-note"><div class="box-title">形の選び方に、条件があります</div><p>住まいの条件では、約12kgのボトルの運搬と交換が負担になりそうです。出口は3つあります。ボトルを運ばない浄水型、腰をかがめずに交換できる下置き型、そして設置まで代行してくれるサービスがある会社を選ぶことです。たとえばプレミアムウォーターには、設置業者が訪問してサーバーの設置と梱包材の回収を行う「有料設置サービス」（8,800円・税込）があります（2026年12月6日に公式ページで確認）。</p></div>';
+}
+function disasterNote(){
+var f=REGION_FACTS[answers.region];
+if(!f){f='過去の大きな地震では、断水が長引いた地域もあります。';}
+return '<div class="diag-note"><div class="box-title">水の備えについて</div><p>'+f+'まだ備えがなければ、水の備えの1つとして検討してみてください。なお、停電のときに水が出るかどうかは、サーバーの方式で決まります。</p></div>';
+}
+function periodNote(){
+return '<div class="diag-note"><div class="box-title">期間の考え方</div><p>ウォーターサーバーは、使う期間を暮らしの時期に合わせて決めてよい道具です。ミルクの時期だけ、介護の間だけ、という使い方もあります。その分、選ぶときは必要な期間を目安に、最低利用期間と解約金の有無を会社ごとに確認しておくと安心です。条件は会社ごとに異なります。</p></div>';
+}
+function starInfo(r){
+if(r.type==='a'){
+if(r.scenes.length>=2){return {n:5,cap:'暮らしの条件が、複数当てはまりました。'};}
+return {n:4,cap:'暮らしの条件が、当てはまりました。'};
+}
+if(r.type==='ab'){return {n:4,cap:'暮らしの条件は合っています。あとは形の選び方で、負担を解消できます。'};}
+if(r.type==='b'){return {n:3,cap:'暮らし方に合わせて形を選べば、相性が合います。'};}
+return {n:1,cap:'聞いた条件の範囲では、当てはまる項目がありませんでした。'};
+}
+function starsHtml(r){
+var s=starInfo(r);
+var marks='';
+for(var i=0;i<5;i++){marks+= i<s.n ? '★' : '<span class="off">★</span>';}
+return '<div class="diag-stars"><span class="diag-stars-label">おすすめ度</span><span class="diag-stars-marks">'+marks+'</span><span class="diag-stars-num">'+s.n+' / 5</span></div><p class="diag-stars-note">'+s.cap+'</p>';
+}
+function buildResult(){
+var r=diagnose(answers);
+var h='';
+var links='';
+if(r.type==='a'||r.type==='ab'){
+if(r.type==='a'){h+='<div class="diag-verdict">結果：あなたには向いています</div>';}
+if(r.type==='ab'){h+='<div class="diag-verdict">結果：あなたには向いています。ただし、形の選び方に条件があります</div>';}
+h+=starsHtml(r);
+h+='<p>暮らしの条件の中に、サーバーが肩代わりできる作業がありました。</p>';
+r.scenes.forEach(function(k){
+h+='<p class="diag-check">'+SCENES[k].reason+'</p>';
+links+='<a href="'+SCENES[k].url+'">'+SCENES[k].link+'</a>';
+});
+if(r.burden){
+h+=burdenNote();
+links+='<a href="../compare/">方式の比較で、形の違いを見る</a>';
+}
+if(answers.disaster==='yes'){
+h+=disasterNote();
+links+='<a href="../scenes/disaster/">断水・停電時の備えの場面を見る</a>';
+}
+h+=periodNote();
+}
+if(r.type==='b'){
+h+='<div class="diag-verdict">結果：形を選べば、向いています</div>';
+h+=starsHtml(r);
+if(r.burden){
+h+='<p class="diag-check">暮らしの条件そのものは、サーバーと相性が悪くありません。壁になるのは、約12kgのボトルの運搬と交換です。</p>';
+h+=burdenNote();
+links+='<a href="../compare/">方式の比較で、形の違いを見る</a>';
+}
+if(answers.cooking==='yes'){
+h+='<p class="diag-check">料理やお茶・コーヒーでお湯をよく使う暮らしでは、温水と冷水がすぐ出る便利さが効きます。料理の場面では、主役は温水より冷水です。</p>';
+links+='<a href="../scenes/cooking/">料理の下ごしらえの場面を見る</a>';
+}
+if(answers.disaster==='yes'){
+h+=disasterNote();
+links+='<a href="../scenes/disaster/">断水・停電時の備えの場面を見る</a>';
+}
+h+=periodNote();
+}
+if(r.type==='c'){
+h+='<div class="diag-verdict">結果：今のあなたには、向いていません</div>';
+h+=starsHtml(r);
+h+='<p>聞いた条件の範囲では、サーバーが肩代わりできる作業が、今の暮らしには見当たりませんでした。電気ケトルと水道水で足りているなら、そのままで十分です。無理に置くものではありません。</p>';
+h+='<p class="diag-check">ウォーターサーバーは、使う期間を暮らしの時期に合わせて決めてよい道具です。ミルクの時期だけ、介護の間だけ、という使い方もあります。今のあなたには必要ないかもしれませんが、この先、暮らしが変われば、生活を豊かにしたり、不安を和らげたりする場面があるかもしれません。また縁があるときに、検討してみてください。</p>';
+h+='<p class="diag-check">そして、あなたに必要なくても、周りで必要な人がいるかもしれません。足腰が弱ってきた親御さん、子育てで手いっぱいの方、単身赴任で家族を残してきた方。そういう人には、この知識が役に立つことがあります。必要な人がいたら、持ち帰って勧めてあげてください。</p>';
+links+='<a href="../notfor/">メーカーが案内する向かない用途などを見る</a>';
+}
+if(links){h+='<div class="diag-links">'+links+'</div>';}
+h+='<button class="diag-restart" id="diag-restart-btn" type="button">最初からやり直す</button>';
+return h;
+}
+function render(){
+var ptext=document.getElementById('diag-progress-text');
+var fill=document.querySelector('.diag-bar-fill');
+var body=document.getElementById('diag-body');
+var res=document.getElementById('diag-result');
+if(step===QUESTIONS.length){
+ptext.textContent='結果';
+fill.style.width='100%';
+body.style.display='none';
+res.style.display='block';
+res.innerHTML=buildResult();
+var rb=document.getElementById('diag-restart-btn');
+rb.addEventListener('click',function(){
+step=0;answers={};
+res.style.display='none';
+body.style.display='block';
+render();
+});
+return;
+}
+var q=QUESTIONS[step];
+ptext.textContent='質問 '+(step+1)+' / '+QUESTIONS.length;
+fill.style.width=((step+1)*100/QUESTIONS.length)+'%';
+var h='<div class="diag-q">'+q.text+'</div><div class="diag-opts">';
+q.opts.forEach(function(o){
+h+='<button class="diag-opt" data-k="'+q.key+'" data-v="'+o[0]+'" type="button"><span class="diag-opt-icon'+(o[2]==='none'?' is-none':'')+'">'+ICONS[o[2]]+'</span><span class="diag-opt-label">'+o[1]+'</span></button>';
+});
+h+='</div>';
+if(step!==0){h+='<button class="diag-back" data-back="1" type="button">前の質問に戻る</button>';}
+body.innerHTML=h;
+}
+document.getElementById('diag-body').addEventListener('click',function(e){
+var t=e.target;
+if(t.closest){t=t.closest('button');}
+if(!t||t.tagName!=='BUTTON'){return;}
+if(t.getAttribute('data-back')){
+if(step!==0){step=step-1;}
+render();
+return;
+}
+var k=t.getAttribute('data-k');
+var v=t.getAttribute('data-v');
+if(!k){return;}
+answers[k]=v;
+step=step+1;
+render();
+});
+render();
+</script>
+</section>
+</main>
+<footer>
+<div class="foot-name">サーバー水、ほんとのところ</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../check/">切り分け診断</a>
+<a href="../scenes/milk/">夜中の調乳</a>
+<a href="../scenes/elderly/">高齢の実家へ</a>
+<a href="../scenes/medication/">服薬と介護</a>
+<a href="../scenes/disaster/">断水・停電</a>
+<a href="../scenes/cooking/">料理の下ごしらえ</a>
+<a href="../measure/">検証の物差し</a>
+<a href="../compare/">方式の比較</a>
+<a href="../notfor/">向かない用途</a>
+<a href="../faq/">よくある質問</a>
+<a href="../search/">サイト内検索</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../about/">このサイトについて</a>
+<a href="https://forms.gle/qpCBdyvHwKytpy8N8" rel="noopener" target="_blank">お問い合わせ</a>
+</nav>
+<p>このサイトは、ウォーターサーバーの売り文句を生活の場面ごとに確かめる個人運営の検証ノートです。掲載情報は確認時点のもので、価格や仕様は変わることがあります。申し込みの前に、各メーカーの公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
