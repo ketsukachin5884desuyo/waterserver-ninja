@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+<style>
+:root{
+  --slate:#14334A; --slate2:#1E4A68; --ice:#A9D6E8; --ice-bg:#EDF3F6;
+  --line:#CBDEE8; --ink:#22303A; --muted:#5A7182; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;background:var(--ice-bg);color:var(--ink);line-height:1.85;font-size:17px}
+a{color:var(--slate2)}
+header.site-head{background:var(--slate);color:#fff;padding:14px 16px 10px}
+header.site-head .site-name{font-size:25px;font-weight:700;letter-spacing:.02em}
+header.site-head .site-name a{color:#fff;text-decoration:none}
+header.site-head .site-sub{font-size:12.5px;color:var(--ice);margin-top:2px}
+header.site-head nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+header.site-head nav a{color:#DCEEF7;text-decoration:none;border-bottom:1px solid rgba(169,214,232,.4);padding-bottom:1px}
+main{max-width:880px;margin:0 auto;padding:18px 14px 30px}
+.top-banner{margin:0 0 18px}
+.top-banner img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+section[data-page]{display:none}
+section[data-page].active{display:block}
+h1{font-size:clamp(28px,6.4vw,35px);font-weight:900;line-height:1.45;color:var(--slate);margin:6px 0 12px}
+h2{font-size:23px;font-weight:900;color:var(--slate);border-left:5px solid var(--ice);padding-left:10px;margin:30px 0 12px;line-height:1.5}
+h3{font-size:19px;font-weight:800;color:var(--slate2);margin:22px 0 8px}
+p{margin:8px 0}
+.lead{font-size:18px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.point-box{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:16px 0}
+.point-box .box-title{font-weight:700;font-size:18px;color:var(--slate);margin-bottom:4px}
+.point-box ul{margin:4px 0;padding:0;list-style:none}
+.point-box ul li{position:relative;padding-left:31px;margin:5px 0}
+.voice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--ice);border-radius:8px;padding:10px 14px;margin:12px 0}
+.voice .voice-label{font-size:12.5px;font-weight:700;color:var(--slate2)}
+.voice p{margin:4px 0}
+.voice .voice-src{font-size:12.5px;color:var(--muted)}
+.warn{background:#FDF6E9;border:1px solid #EAD9AC;border-radius:10px;padding:12px 16px;margin:16px 0}
+.warn .box-title{font-weight:700;font-size:18px;color:#7A5E14;margin-bottom:4px}
+.summary-box{background:var(--slate);color:#fff;border-radius:10px;padding:14px 18px;margin:22px 0}
+.summary-box .box-title{font-weight:700;font-size:19px;color:var(--ice);margin-bottom:4px}
+.summary-box p{margin:4px 0}
+table.fact-table{width:100%;border-collapse:collapse;background:var(--card);margin:12px 0;font-size:15.5px}
+table.fact-table th{background:var(--slate);color:#fff;padding:8px 10px;text-align:left;font-weight:700}
+table.fact-table td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+table.fact-table tr td:first-child{font-weight:700;color:var(--slate);white-space:nowrap}
+.model-photo{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px;margin-bottom:8px}
+.model-photo img{display:block;width:100%;height:150px;object-fit:contain}
+.card-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.card-grid{grid-template-columns:1fr 1fr}}
+.scene-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.scene-card .scene-num{font-size:12px;font-weight:700;color:var(--slate2);letter-spacing:.08em}
+.scene-card .scene-en{font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:.14em;margin-left:6px}
+.scene-card .card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.scene-card .card-head-text{min-width:0}
+.scene-card h3{margin:3px 0 0;font-size:20px;line-height:1.4}
+.scene-card p{font-size:15.5px;margin:4px 0}
+.scene-card a{font-weight:700}
+.scene-card a::before{content:"▶ ";color:var(--slate2);font-size:.82em}
+.scene-card .card-icon{display:block;width:88px;height:88px;flex:0 0 auto;object-fit:cover;border-radius:10px;border:1px solid var(--line);margin:0}
+.scene-hero-icon{margin:10px 0 16px}
+.mini-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0}
+@media(min-width:640px){.mini-grid{grid-template-columns:repeat(3,1fr)}}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.mini-card .mini-icon{display:block;width:44px;height:44px;margin:0 auto 8px}
+.mini-card .mini-title{font-weight:800;font-size:18px;color:var(--slate);margin:2px 0 6px}
+.mini-card p{font-size:14.5px;margin:4px 0;text-align:left}
+.hl{background:linear-gradient(transparent 58%, #F9E27A 58%);padding:0 2px;font-weight:700}
+.u-line{text-decoration:underline;text-decoration-color:var(--ice);text-decoration-thickness:3px;text-underline-offset:3px;font-weight:700}
+.scene-hero-icon img{display:block;width:200px;max-width:60%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.key-list{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin:14px 0;list-style:none}
+.key-list li{margin:6px 0;position:relative;padding-left:31px}
+.key-list li::before,.point-box ul li::before,.diag-check::before,.diag-note .box-title::before{content:"";position:absolute;left:0;top:4px;width:21px;height:21px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%231E4A68'/%3E%3Cpath d='M7.2 12.6l3.1 3.1 6.5-6.9' fill='none' stroke='%23A9D6E8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.rel-links{margin:24px 0 6px;font-size:14.5px}
+.rel-links a{display:inline-block;margin:0 10px 6px 0}
+.src-list{font-size:13px;color:var(--muted);margin-top:20px}
+.src-list li{margin:3px 0}
+.checked-note{font-size:12.5px;color:var(--muted);margin-top:18px}
+.search-form{margin:16px 0}
+.search-input{display:block;width:100%;font-size:17px;font-family:inherit;line-height:1.6;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.search-btn{display:block;margin:12px auto 0;font-size:17px;font-family:inherit;font-weight:700;padding:12px 28px;border:none;border-radius:10px;background:var(--slate);color:#fff;cursor:pointer}
+.search-list{list-style:none;margin:14px 0;padding:0}
+.search-list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.search-list li a{font-weight:700;font-size:18px}
+.search-list li p{font-size:15px;margin:4px 0 0}
+.check-entry{background:var(--slate);color:#fff;border-radius:12px;padding:18px;margin:0 0 20px}
+.check-entry .ce-title{font-size:clamp(22px,5.6vw,27px);font-weight:900;line-height:1.55}
+.check-entry p{font-size:16px;color:#DCEEF7;margin:8px 0 14px}
+.check-entry-btn{display:block;text-align:center;background:var(--ice);color:var(--slate);font-size:18px;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:8px}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.diag-progress{font-size:14px;font-weight:700;color:var(--slate2)}
+.diag-bar{display:block;height:8px;background:var(--ice-bg);border:1px solid var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+.diag-bar-fill{display:block;height:100%;width:0;background:var(--slate2)}
+.diag-q{font-size:21px;font-weight:900;color:var(--slate);line-height:1.6;margin:8px 0 14px}
+.diag-opts{display:grid;gap:10px}
+.diag-opt{display:block;width:100%;text-align:left;font-size:18px;font-family:inherit;line-height:1.6;padding:15px 16px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.diag-opt:active{border-color:var(--slate2);background:#E3F0F7}
+.diag-back{margin-top:14px;background:none;border:none;color:var(--slate2);font-size:14px;font-family:inherit;text-decoration:underline;cursor:pointer;padding:4px 0}
+.diag-verdict{font-size:clamp(23px,6vw,28px);font-weight:900;color:var(--slate);line-height:1.55;margin:4px 0 10px}
+.diag-note{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:12px 16px;margin:14px 0}
+.diag-note .box-title{font-weight:700;font-size:18px;color:var(--slate);margin-bottom:4px}
+.diag-links{margin:14px 0}
+.diag-links a{display:block;background:var(--slate);color:#fff;text-decoration:none;font-size:17px;font-weight:700;padding:13px 16px;border-radius:10px;margin:8px 0;text-align:center}
+.diag-restart{display:block;width:fit-content;margin:10px auto 0;background:#fff;border:2px solid var(--line);color:var(--slate2);font-size:16px;font-family:inherit;font-weight:700;padding:10px 20px;border-radius:8px;cursor:pointer}
+.diag-opt{display:flex;align-items:center;gap:14px}
+.diag-opt-icon{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--ice-bg);border:1.5px solid var(--ice);display:flex;align-items:center;justify-content:center;color:var(--slate2)}
+.diag-opt-icon svg{width:27px;height:27px;display:block}
+.diag-opt-icon.is-none{color:#8AA5B5}
+.diag-opt-label{flex:1}
+.diag-stars{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:2px 0 6px}
+.diag-stars-label{font-weight:700;font-size:16px;color:var(--slate)}
+.diag-stars-marks{font-size:27px;letter-spacing:3px;line-height:1.1;color:var(--slate2)}
+.diag-stars-marks .off{color:var(--line)}
+.diag-stars-num{font-size:14px;font-weight:700;color:var(--muted)}
+.diag-stars-note{font-size:15.5px;color:var(--slate2);margin:0 0 10px}
+.diag-check{position:relative;padding-left:31px}
+.diag-note .box-title{position:relative;padding-left:31px}
+footer{background:var(--slate);color:#DCEEF7;padding:20px 16px 26px;margin-top:10px}
+footer .foot-name{font-weight:700;color:#fff}
+footer nav{margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+footer nav a{color:#DCEEF7;text-decoration:none}
+footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
+@media(max-width:640px){
+  table.fact-table{font-size:14px}
+  table.fact-table th,table.fact-table td{padding:7px 8px}
+  table.fact-table tr td:first-child{white-space:normal}
+}
+</style>
+<title>このサイトについて｜サーバー水、ほんとのところ</title>
+<meta content="「サーバー水、ほんとのところ」の運営方針。売り文句を場面ごとに確かめる姿勢、情報の出どころの扱いと、記述についての心得を説明します。" name="description"/>
+<link href="https://waterserver.nomaki.jp/about/" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="このサイトについて｜サーバー水、ほんとのところ" property="og:title"/>
+<meta content="「サーバー水、ほんとのところ」の運営方針。売り文句を場面ごとに確かめる姿勢、情報の出どころの扱いと、記述についての心得を説明します。" property="og:description"/>
+<meta content="https://waterserver.nomaki.jp/about/" property="og:url"/>
+<meta content="サーバー水、ほんとのところ" property="og:site_name"/></head>
+<body>
+<header class="site-head">
+<div class="site-name"><a href="../">サーバー水、ほんとのところ</a></div>
+<div class="site-sub">ウォーターサーバーの売り文句を、生活の場面ごとに確かめる検証ノート</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../check/">切り分け診断</a>
+<a href="../measure/">検証の物差し</a>
+<a href="../compare/">方式の比較</a>
+<a href="../notfor/">向かない用途</a>
+<a href="../faq/">よくある質問</a>
+<a href="../search/">サイト内検索</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../about/">このサイトについて</a>
+</nav>
+</header>
+<main>
+<section class="active" data-desc="「サーバー水、ほんとのところ」の運営方針。売り文句を場面ごとに確かめる姿勢、情報の出どころの扱いと、記述についての心得を説明します。" data-page="about" data-title="このサイトについて｜サーバー水、ほんとのところ">
+<h1>このサイトについて</h1>
+<h2>なぜ「検証」なのか</h2>
+<p>ウォーターサーバーというと、ショッピングモールでの営業の印象が先に立つ方も多いと思います。このサイトでは、その先入観を脇に置いて、カタログに書かれたことが、毎日の生活の場面でどう役立つのかを確かめています。温度や量、手間やお金といった、数字で比べられる物差しで見ていくと、どんな暮らしに合うのかが見えてきます。管理人自身の経緯は、次の「管理人について」に書きました。</p>
+<h2>管理人について</h2>
+<figure class="scene-hero-icon"><img alt="赤ちゃんを抱く夫婦と哺乳瓶を描いた青い線画" height="512" src="../assets/icon-admin.jpg" width="512"/></figure>
+<p>ウォーターサーバーは便利そうだとは思っていました。ただ、自分の生活スタイルには、特に必要ないと感じていました。</p>
+<p>敬遠する気持ちに追い打ちをかけたのが、ショッピングモールなど人が集まる場所での営業です。半ば強引なスタッフもいて、どちらかといえば距離を置いていました。</p>
+<p>ところが最近、家族や友人に立て続けに子どもが生まれました。目が離せない赤ちゃんを見ながらミルクを作る姿をそばで見て、<strong>少しでも手早くお湯が用意できることが、どれほど助けになるか</strong>を実感しました。</p>
+<p>周りを見渡すと、子育てに限らず、服薬や介護、防災の備えなど、さまざまな場面でウォーターサーバーが生活の助けになったり、生活を豊かにしたりすることに気づきました。</p>
+<p>このサイトでは、そうした経験も踏まえて、場面ごとに確かめながら提案していきたいと考えています。</p>
+<p>このサイトは、管理人「しずく」が個人で運営しています。しずくは医療や介護の専門家ではなく、その分野の資格も持っていません。書いているのは、各社の公表情報を場面ごとに確かめた記録と、家族や友人のそばで見て感じた個人の経験と感想です。調乳や服薬、介護の場面も、暮らしの中で水を使う一人の目線で確かめています。</p>
+<h2>情報の出どころと、割り引き方</h2>
+<p>掲載する情報は、メーカーの公表情報、メーカー公式サイトに掲載された利用者の声、個人ブログや専門家の記事に基づきます。ただし、メーカー公式サイトに載る利用者の声は、好意的なものが選ばれやすい傾向があります。このサイトでは、その割り引きを読者にも共有します。各ページの末尾に出どころと確認日を記し、逆の声（思っていたのと違った点、やめた理由）も同じページに併記するようにしています。</p>
+<h2>このサイトの記述についての心得</h2>
+<ul class="key-list">
+<li>健康への効果を、効能としては表現せず、白湯などは『続くかどうか』という手間の問題として扱います。</li>
+<li>機種の価格や仕様は、各社の公式ページで確認できたものを、確認した日とともに書きます。方式の一般的な事実と、機種ごとの数字は分けて扱います。</li>
+<li>比較は、場面ごとの検証を踏まえて、方式の違いを確かめられる形でまとめます。</li>
+</ul>
+<h2>広告について</h2>
+<p>このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。検証の内容と、向かない用途の記載は、リンクの有無にかかわらず、確認した事実のとおりに書きます。</p>
+<h2>お問い合わせ</h2>
+<p>掲載内容についてのご連絡は、<a href="https://forms.gle/qpCBdyvHwKytpy8N8" rel="noopener" target="_blank">お問い合わせフォーム</a>から受け付けています。営業・勧誘については返信いたしません。</p>
+<div class="rel-links">
+関連：<a href="../">トップ</a><a href="../measure/">検証の物差し</a><a href="../notfor/">メーカーが案内する向かない用途など</a>
+</div>
+<p class="checked-note">サイト開設：2026年12月。掲載内容は確認日時点の調査に基づきます。</p>
+<section data-desc="ウォーターサーバーの契約・解約・総額・向かない用途など、場面ページに散らばる疑問を集めました。答えは各場面ページの検証内容と同じです。" data-page="faq" data-title="よくある質問｜サーバー水、ほんとのところ">
+<h1>よくある質問</h1>
+<p class="lead">場面ページに散らばっている疑問のうち、繰り返し出てくるものを集めました。答えは、各場面ページで確かめた内容と同じです。詳しくは、答えの中のリンク先をご覧ください。</p>
+<h2>調乳にサーバーのお湯は使えますか</h2>
+<p>粉ミルクの調乳では、70℃以上のお湯を使うことが推奨されています。サーバーの温水は一般に80〜90℃とされるので、温度の上では届く範囲にあります。ただし設定温度は機種ごとに違うので、検討中の機種の公式仕様で確認してください。作ったミルクを飲める温度まで冷ます手間は残ります。哺乳瓶の消毒など、煮沸が必要な場面では80〜90℃では足りません。詳しくは<a href="../scenes/milk/">夜中の調乳</a>と<a href="../measure/">検証の物差し（温度の真実）</a>をご覧ください。</p>
+<h2>カップ麺のお湯は足りますか</h2>
+<p>サーバーの温水は80〜90℃が普通で、カップ麺には「ぬるくて麺が硬い」という声が目立ちます。メーカー自身も、はねて火傷の危険があるためサーバーから直接注ぐことは避けるよう案内しています。カップ麺のお湯は、ケトルで沸かしたお湯を使うのが無難です。詳しくは<a href="../notfor/">メーカーが案内する向かない用途など</a>と<a href="../measure/">検証の物差し（温度の真実）</a>をご覧ください。</p>
+<h2>停電のとき、水は出ますか</h2>
+<p>出るのは上置き＋コック・レバー式だけで、常温水が出ます。下置きはポンプで汲み上げるため基本的に出ず、電動ボタン式は上置きでも出ません。どの方式でも、停電中は冷水・温水は使えません。非常用コック付きの機種では、常温水のみ出ます。詳しくは<a href="../scenes/disaster/">断水・停電時の備え</a>をご覧ください。</p>
+<h2>断水のとき、浄水型は使えますか</h2>
+<p>浄水型・水道直結型は、水道が止まれば給水自体ができません。宅配型は手元のボトルの分だけ使えます。詳しくは<a href="../scenes/disaster/">断水・停電時の備え</a>と<a href="../compare/">方式の比較</a>をご覧ください。</p>
+<h2>12kgのボトル交換は大変ですか</h2>
+<p>ボトルは12kgが標準的で、軽量タイプ（7.2Lの例があります）もあります。上置きは持ち上げて逆さまにセットする作業があり、高齢者や腰痛のある人には壁になります。下置きは本体下部にセットする方式で、持ち上げずに済みます。浄水型はボトル交換自体がありません。設置まで代行するサービスがある会社もあります（例：プレミアムウォーターの有料設置サービス8,800円・税込、2026年12月6日に公式ページで確認）。詳しくは<a href="../scenes/elderly/">高齢の実家へのプレゼント</a>と<a href="../compare/">方式の比較</a>をご覧ください。</p>
+<h2>月額はいくらかかりますか</h2>
+<p>水代だけで比べると見誤ります。電気代（月1,000円近く上がった、という利用者の声があります）、サポート料、ボトルの購入ノルマまで入れて、1年総額で見るのがこのサイトの物差しです。機種ごとの月額の目安は、<a href="../compare/">方式の比較</a>の表に、各社の公式ページの料金と電気代の目安から計算したものを載せています。詳しくは<a href="../measure/">検証の物差し（月々の総額）</a>もご覧ください。</p>
+<h2>最低利用期間や解約金はありますか</h2>
+<p>条件は会社ごとに異なります。使う期間を暮らしの時期に合わせて決めてよい道具なので、選ぶときは必要な期間を目安に、最低利用期間と解約金の有無を会社ごとに公式ページで確認しておくと安心です。詳しくは<a href="../check/">切り分け診断</a>の結果に出る「期間の考え方」もご覧ください。</p>
+<h2>加湿器や観賞魚、自動製氷機に使えますか</h2>
+<p>メーカー側が向かないと案内している用途です。加湿器は、塩素を含まないため雑菌が繁殖しやすく、加湿器メーカー各社は水道水を指定しています。観賞魚はミネラルバランスが魚種に合わない可能性があり、自動製氷機は塩素を含まない水では雑菌が増えやすいとされます。詳しくは<a href="../notfor/">メーカーが案内する向かない用途など</a>をご覧ください。</p>
+<h2>医療用途に使えますか</h2>
+<p>サーバーの水は無菌ではないため、医療・衛生用途には向きません。服薬の水として使うことと、医療行為に使うことは分けて考えてください。詳しくは<a href="../scenes/medication/">服薬と介護の水</a>と<a href="../notfor/">メーカーが案内する向かない用途など</a>をご覧ください。</p>
+<h2>ペットの水に使えますか</h2>
+<p>ペットに与える水は、硬度60mg/L未満の軟水が基準とされ、硬水は尿路結石のリスクが指摘されています。冷水（5〜10℃）をそのまま与えると下痢や体調不良の恐れがあるため、常温に戻してから与えるのが案内されている使い方です。詳しくは<a href="../notfor/">メーカーが案内する向かない用途など</a>をご覧ください。</p>
+<div class="rel-links">
+関連：<a href="../check/">切り分け診断</a><a href="../measure/">検証の物差し</a><a href="../">場面から探す（トップ）</a>
+</div>
+<p class="checked-note">このページの内容は2026年12月5日時点の調査に基づきます。</p>
+</section>
+<section data-desc="「サーバー水、ほんとのところ」の全14ページをキーワードで探せます。場面、方式、料金、向かない用途など、知りたい言葉を入力してください。" data-page="search" data-title="サイト内検索｜サーバー水、ほんとのところ">
+<h1>サイト内検索</h1>
+<p class="lead">全14ページの中から、知りたい言葉で探せます。入力すると、その場で一覧が絞り込まれます。</p>
+<form class="search-form" id="search-form" onsubmit="return false;">
+<input aria-label="サイト内検索" class="search-input" name="q" placeholder="例：調乳 停電 料金" type="search"/>
+<button class="search-btn" type="submit">探す</button>
+</form>
+<p id="search-count">全14ページを表示しています。</p>
+<div id="search-results">
+<ul class="search-list">
+<li data-keywords="トップ 場面 調乳 実家 服薬 防災 料理 診断"><a href="/">サーバー水、ほんとのところ｜ウォーターサーバーを場面ごとに検証する</a><p>ウォーターサーバーの売り文句を、調乳・介護・防災・料理など生活の場面ごとに分けて確かめる検証サイトです。</p></li>
+<li data-keywords="診断 向いている 向いていない 質問 8つ"><a href="/check/">切り分け診断</a><p>タップだけで答える8つの質問で、ウォーターサーバーがあなたの暮らしに向いているかを切り分けます。</p></li>
+<li data-keywords="調乳 ミルク 赤ちゃん 夜中 70℃ 温水 消毒"><a href="/scenes/milk/">夜中の調乳に、サーバーのお湯は使えるか</a><p>粉ミルクの調乳に推奨される70℃以上に、サーバーの温水（80〜90℃）は届くのか。冷ます手間と消毒の話も。</p></li>
+<li data-keywords="実家 高齢 プレゼント 12kg 交換 設置"><a href="/scenes/elderly/">高齢の実家へのプレゼントに、サーバーは向くか</a><p>離れて暮らす高齢の親へのプレゼントとして考える。12kgボトルの交換と操作の複雑さという壁も確かめます。</p></li>
+<li data-keywords="服薬 介護 白湯 薬 医療"><a href="/scenes/medication/">服薬と介護の水</a><p>食後にすぐ水を注げることが服薬の飲み忘れを減らしたという声、介護の水まわりの家事、白湯が続く理由。</p></li>
+<li data-keywords="停電 断水 防災 備蓄 常温水 コック"><a href="/scenes/disaster/">断水・停電のとき、サーバーの水は出るか</a><p>停電時に水が出るのは上置き＋コック・レバー式だけ。下置き・電動ボタン式は出ず、浄水型は断水で給水できません。</p></li>
+<li data-keywords="料理 冷水 天ぷら そうめん パスタ 温水"><a href="/scenes/cooking/">料理の下ごしらえと冷水</a><p>天ぷら粉を冷水で溶く、そうめんを冷水で締める。料理の場面で効くのは温水より冷水という話です。</p></li>
+<li data-keywords="物差し 温度 総額 月額 電気代 交換"><a href="/measure/">検証の物差し（5つの軸）</a><p>温度、停電・断水の可否、月々の総額、交換・運用の負担、向かない用途。各軸で何を見ればいいかを解説します。</p></li>
+<li data-keywords="比較 方式 宅配型 浄水型 上置き 下置き 機種 月額"><a href="/compare/">方式で比べる（宅配型・浄水型／上置き・下置き）</a><p>宅配型と浄水型、上置きと下置き、コック式とボタン式を、5つの検証軸で比較。代表機種の公式仕様も表にまとめています。</p></li>
+<li data-keywords="向かない 加湿器 観賞魚 医療 自動製氷機 カップ麺 ペット"><a href="/notfor/">メーカーが案内する向かない用途など</a><p>加湿器、観賞魚、医療用途、自動製氷機はメーカー側も向かないと案内。カップ麺のお湯の温度、電気代、ボトルの重さなど。</p></li>
+<li data-keywords="このサイトについて 管理人 運営方針 広告 お問い合わせ"><a href="/about/">このサイトについて</a><p>「サーバー水、ほんとのところ」の運営方針。売り文句を場面ごとに確かめる姿勢、情報の出どころの扱いを説明します。</p></li>
+<li data-keywords="よくある質問 調乳 停電 解約金 最低利用期間 月額"><a href="/faq/">よくある質問</a><p>契約・解約・総額・向かない用途など、場面ページに散らばる疑問を集めました。答えは各場面ページの検証内容と同じです。</p></li>
+<li data-keywords="サイト内検索 検索"><a href="/search/">サイト内検索</a><p>全14ページをキーワードで探せるページです。</p></li>
+<li data-keywords="プライバシーポリシー 個人情報 お問い合わせ アフィリエイト"><a href="/privacy/">プライバシーポリシー</a><p>お問い合わせフォーム、アフィリエイト広告、アクセス解析の扱いを説明します。</p></li>
+</ul>
+</div>
+<p>検索はこのページのJavaScriptで動きます。JavaScriptが使えない環境では、<a href="../">場面から探す（トップ）</a>から各場面のページをご覧ください。</p>
+<script id="search-data" type="application/json">[{"title":"サーバー水、ほんとのところ｜ウォーターサーバーを場面ごとに検証する","url":"/","keywords":"トップ 場面 調乳 実家 服薬 防災 料理 診断","desc":"ウォーターサーバーの売り文句を、調乳・介護・防災・料理など生活の場面ごとに分けて確かめる検証サイトです。"},{"title":"切り分け診断","url":"/check/","keywords":"診断 向いている 向いていない 質問 8つ","desc":"タップだけで答える8つの質問で、ウォーターサーバーがあなたの暮らしに向いているかを切り分けます。"},{"title":"夜中の調乳に、サーバーのお湯は使えるか","url":"/scenes/milk/","keywords":"調乳 ミルク 赤ちゃん 夜中 70℃ 温水 消毒","desc":"粉ミルクの調乳に推奨される70℃以上に、サーバーの温水（80〜90℃）は届くのか。冷ます手間と消毒の話も。"},{"title":"高齢の実家へのプレゼントに、サーバーは向くか","url":"/scenes/elderly/","keywords":"実家 高齢 プレゼント 12kg 交換 設置","desc":"離れて暮らす高齢の親へのプレゼントとして考える。12kgボトルの交換と操作の複雑さという壁も確かめます。"},{"title":"服薬と介護の水","url":"/scenes/medication/","keywords":"服薬 介護 白湯 薬 医療","desc":"食後にすぐ水を注げることが服薬の飲み忘れを減らしたという声、介護の水まわりの家事、白湯が続く理由。"},{"title":"断水・停電のとき、サーバーの水は出るか","url":"/scenes/disaster/","keywords":"停電 断水 防災 備蓄 常温水 コック","desc":"停電時に水が出るのは上置き＋コック・レバー式だけ。下置き・電動ボタン式は出ず、浄水型は断水で給水できません。"},{"title":"料理の下ごしらえと冷水","url":"/scenes/cooking/","keywords":"料理 冷水 天ぷら そうめん パスタ 温水","desc":"天ぷら粉を冷水で溶く、そうめんを冷水で締める。料理の場面で効くのは温水より冷水という話です。"},{"title":"検証の物差し（5つの軸）","url":"/measure/","keywords":"物差し 温度 総額 月額 電気代 交換","desc":"ウォーターサーバーを確かめる5つの物差し。温度、停電・断水の可否、月々の総額、交換の負担、向かない用途。"},{"title":"方式で比べる（宅配型・浄水型／上置き・下置き）","url":"/compare/","keywords":"比較 方式 宅配型 浄水型 上置き 下置き 機種 月額","desc":"宅配型と浄水型、上置きと下置き、コック式とボタン式を、5つの検証軸で比較。代表機種の公式仕様も表にまとめています。"},{"title":"メーカーが案内する向かない用途など","url":"/notfor/","keywords":"向かない 加湿器 観賞魚 医療 自動製氷機 カップ麺 ペット","desc":"加湿器、観賞魚、医療用途、自動製氷機はメーカー側も向かないと案内。カップ麺のお湯の温度、電気代、ボトルの重さなど。"},{"title":"このサイトについて","url":"/about/","keywords":"このサイトについて 管理人 運営方針 広告 お問い合わせ","desc":"「サーバー水、ほんとのところ」の運営方針。売り文句を場面ごとに確かめる姿勢、情報の出どころの扱いを説明します。"},{"title":"よくある質問","url":"/faq/","keywords":"よくある質問 調乳 停電 解約金 最低利用期間 月額","desc":"契約・解約・総額・向かない用途など、場面ページに散らばる疑問を集めました。答えは各場面ページの検証内容と同じです。"},{"title":"サイト内検索","url":"/search/","keywords":"サイト内検索 検索","desc":"全14ページをキーワードで探せるページです。"},{"title":"プライバシーポリシー","url":"/privacy/","keywords":"プライバシーポリシー 個人情報 お問い合わせ アフィリエイト","desc":"お問い合わせフォーム、アフィリエイト広告、アクセス解析の扱いを説明します。"}]</script>
+<script>
+(function(){
+var data=JSON.parse(document.getElementById('search-data').textContent);
+var input=document.querySelector('.search-input');
+var list=document.querySelector('.search-list');
+var count=document.getElementById('search-count');
+function render(q){
+var query=q.trim().toLowerCase();
+var shown=0;
+var items=list.querySelectorAll('li');
+items.forEach(function(li){
+var hay=(li.textContent+' '+(li.getAttribute('data-keywords')||'')).toLowerCase();
+var ok=!query;
+if(query){
+ok=query.split(/\s+/).every(function(w){return hay.indexOf(w)!==-1;});
+}
+li.style.display=ok?'':'none';
+if(ok){shown++;}
+});
+if(shown===data.length){count.textContent='全'+data.length+'ページを表示しています。';}
+else{count.textContent='「'+q.trim()+'」に当てはまるページ：'+shown+'件';}
+}
+input.addEventListener('input',function(){render(input.value);});
+document.getElementById('search-form').addEventListener('submit',function(){render(input.value);});
+})();
+</script>
+<div class="rel-links">
+関連：<a href="../">場面から探す（トップ）</a><a href="../faq/">よくある質問</a><a href="../check/">切り分け診断</a>
+</div>
+</section>
+<section data-desc="「サーバー水、ほんとのところ」のプライバシーポリシー。お問い合わせフォーム、アフィリエイト広告、アクセス解析の扱いを説明します。" data-page="privacy" data-title="プライバシーポリシー｜サーバー水、ほんとのところ">
+<h1>プライバシーポリシー</h1>
+<p class="lead">このページでは、このサイトが読者の情報をどのように扱っているかを説明します。運営は個人です。</p>
+<h2>お問い合わせについて</h2>
+<p>掲載内容についてのご連絡は、Googleフォームで受け付けています。フォームの利用にはGoogleへのログインが必要です。お名前と返信先メールアドレスの入力は任意で、内容は30文字以内でお送りください。フォームに入力された情報の扱いは、Googleの仕組みによります。営業・勧誘については返信いたしません。</p>
+<h2>広告について</h2>
+<p>このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。広告のリンクはA8.netの標準リンクで、リンク先の計測にはa8.netの計測ピクセルが使われています。検証の内容と、向かない用途の記載は、リンクの有無にかかわらず、確認した事実のとおりに書きます。</p>
+<h2>アクセス解析について</h2>
+<p>アクセス解析：このサイトの運営者がアクセス解析ツールを設置しているわけではありません。ただし、サイトの配信の仕組みにより、Cloudflare の計測スクリプト（beacon）がページに含まれる場合があります。</p>
+<h2>会員登録と個人情報の扱い</h2>
+<p>このサイトに会員登録の仕組みはありません。このサイト自体が読者の個人情報を直接収集したり、販売したり、第三者と共有したりする仕組みもありません。</p>
+<p>制定日：2026年12月6日</p>
+<div class="rel-links">
+関連：<a href="../about/">このサイトについて</a><a href="../faq/">よくある質問</a>
+</div>
+</section>
+</section>
+</main>
+<footer>
+<div class="foot-name">サーバー水、ほんとのところ</div>
+<nav>
+<a href="../">トップ</a>
+<a href="../check/">切り分け診断</a>
+<a href="../scenes/milk/">夜中の調乳</a>
+<a href="../scenes/elderly/">高齢の実家へ</a>
+<a href="../scenes/medication/">服薬と介護</a>
+<a href="../scenes/disaster/">断水・停電</a>
+<a href="../scenes/cooking/">料理の下ごしらえ</a>
+<a href="../measure/">検証の物差し</a>
+<a href="../compare/">方式の比較</a>
+<a href="../notfor/">向かない用途</a>
+<a href="../faq/">よくある質問</a>
+<a href="../search/">サイト内検索</a>
+<a href="../privacy/">プライバシーポリシー</a>
+<a href="../about/">このサイトについて</a>
+<a href="https://forms.gle/qpCBdyvHwKytpy8N8" rel="noopener" target="_blank">お問い合わせ</a>
+</nav>
+<p>このサイトは、ウォーターサーバーの売り文句を生活の場面ごとに確かめる個人運営の検証ノートです。掲載情報は確認時点のもので、価格や仕様は変わることがあります。申し込みの前に、各メーカーの公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
+</footer>
+
+</body>
+</html>
