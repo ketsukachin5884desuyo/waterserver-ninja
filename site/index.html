@@ -176,8 +176,17 @@ body.mnav-open-left .mnav-panel-left,body.mnav-open-right .mnav-panel-right{tran
 .mnav-diag-main{font-size:15px;font-weight:800;letter-spacing:.02em;line-height:1.15}
 .mnav-diag svg{width:21px;height:21px;display:block;flex:0 0 auto}
 .mnav-diag:active{background:#8FC3DC}
+.site-head .site-sub{display:none}
+.site-head nav{display:none}
 footer{padding-bottom:84px}
 body.mnav-lock{overflow:hidden}
+}
+</style>
+<style>
+/* トップページのスマホ表示：バナーを題字として扱うため、文字のサイト名は visually-hidden で残し、ヘッダーの帯を畳む */
+@media(max-width:640px){
+.site-head{padding:0 16px}
+.site-head .site-name{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 }
 </style></head>
 <body>
