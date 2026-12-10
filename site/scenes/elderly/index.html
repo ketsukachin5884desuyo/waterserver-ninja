@@ -181,6 +181,12 @@ body.mnav-open-left .mnav-panel-left,body.mnav-open-right .mnav-panel-right{tran
 footer{padding-bottom:84px}
 body.mnav-lock{overflow:hidden}
 }
+</style>
+<style>
+/* 場面ページ末尾の導線ブロック：その場面に合う方式の機種表（/compare/ の該当グループ、対応が無い場面は先頭）へつなぐ。PC・スマホ共通。 */
+.scene-fit{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:14px 16px;margin:16px 0;text-align:center}
+.scene-fit p{margin:0;text-align:left}
+.scene-fit-btn{display:block;width:fit-content;max-width:100%;margin:12px auto 2px;background:var(--slate);color:#fff;text-decoration:none;font-size:17.5px;font-weight:700;padding:13px 26px;border-radius:10px}
 </style></head>
 <body>
 <header class="site-head">
@@ -237,6 +243,10 @@ body.mnav-lock{overflow:hidden}
 <div class="summary-box">
 <div class="box-title">この場面のまとめ</div>
 <p>プレゼントするなら、順番は「交換がないか、あっても軽いか」「操作が単純か」「温水の温度」が先です。機種名から入らず、方式から選んでください。</p>
+</div>
+<div class="scene-fit">
+<p>高齢の親御さん向けでは、交換の負担がない方式が先です。ボトル交換自体がない浄水型の代表機種と、月額の目安をまとめています。</p>
+<a class="scene-fit-btn" href="../../compare/#g-purifier">この場面に合う方式の機種を見る</a>
 </div>
 <div class="rel-links">
 関連：<a href="../../compare/">方式の比較</a><a href="../../scenes/medication/">服薬と介護の水</a><a href="../../measure/">検証の物差し（交換・運用の負担）</a><a href="../../scenes/milk/">夜中の調乳</a><a href="../../scenes/disaster/">断水・停電時の備え</a><a href="../../notfor/">メーカーが案内する向かない用途など</a>
