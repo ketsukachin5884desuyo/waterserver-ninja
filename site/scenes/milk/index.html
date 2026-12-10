@@ -134,7 +134,45 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <meta content="夜中の調乳に、サーバーのお湯は使えるか｜サーバー水、ほんとのところ" property="og:title"/>
 <meta content="粉ミルクの調乳に推奨される70℃以上に、ウォーターサーバーの温水（80〜90℃）は届くのか。冷ます手間、夜間の音、消毒には使えないことまで、場面に沿って確かめます。" property="og:description"/>
 <meta content="https://waterserver.nomaki.jp/scenes/milk/" property="og:url"/>
-<meta content="サーバー水、ほんとのところ" property="og:site_name"/></head>
+<meta content="サーバー水、ほんとのところ" property="og:site_name"/>
+<style>
+.mnav-bar,.mnav-panel,.mnav-overlay,.mnav-top{display:none}
+@media(max-width:640px){
+.mnav-bar{display:flex;position:sticky;top:0;z-index:60;background:var(--slate);box-shadow:0 2px 8px rgba(20,51,74,.3)}
+.mnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:7px 2px 6px;background:none;border:none;border-right:1px solid rgba(169,214,232,.25);color:#fff;font-family:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mnav-btn:last-child{border-right:none}
+.mnav-btn svg{width:23px;height:23px;display:block}
+.mnav-btn span{font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.3}
+.mnav-btn:active{background:var(--slate2)}
+.mnav-overlay{display:block;position:fixed;inset:0;background:rgba(20,51,74,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s ease}
+body.mnav-open-left .mnav-overlay,body.mnav-open-right .mnav-overlay{opacity:1;pointer-events:auto}
+.mnav-panel{display:block;position:fixed;top:0;height:100vh;height:100dvh;width:min(85vw,330px);background:#fff;z-index:90;overflow-y:auto;padding-bottom:26px;visibility:hidden;transition:transform .3s ease,visibility .3s}
+.mnav-panel-left{left:0;transform:translateX(-105%);box-shadow:4px 0 18px rgba(20,51,74,.25)}
+.mnav-panel-right{right:0;transform:translateX(105%);box-shadow:-4px 0 18px rgba(20,51,74,.25)}
+body.mnav-open-left .mnav-panel-left,body.mnav-open-right .mnav-panel-right{transform:none;visibility:visible}
+.mnav-panel-head{position:sticky;top:0;background:var(--slate);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:16.5px;font-weight:700;z-index:1}
+.mnav-close{display:flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ice);background:none;color:#fff;cursor:pointer;flex:0 0 auto}
+.mnav-close svg{width:19px;height:19px;display:block}
+.mnav-group{font-size:12.5px;font-weight:700;color:var(--muted);padding:14px 16px 2px;letter-spacing:.04em}
+.mnav-list{list-style:none;margin:0;padding:4px 0}
+.mnav-link{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:52px;color:var(--ink);text-decoration:none;font-size:16.5px;font-weight:700;border-bottom:1px solid var(--ice-bg);-webkit-tap-highlight-color:transparent}
+.mnav-link:active{background:#E3F0F7}
+.mnav-link-icon{flex:0 0 auto;width:27px;height:27px;display:flex;align-items:center;justify-content:center;color:var(--slate2)}
+.mnav-link-icon svg{width:24px;height:24px;display:block}
+.mnav-major-text{display:flex;flex-direction:column;min-width:0}
+.mnav-major-title{font-size:16.5px;font-weight:700;line-height:1.45}
+.mnav-major-desc{font-size:13px;font-weight:400;color:var(--muted);line-height:1.55;margin-top:1px}
+.mnav-search-form{padding:14px 16px 2px}
+.mnav-search-label{display:block;font-size:14px;font-weight:700;color:var(--slate);margin-bottom:6px}
+.mnav-search-input{display:block;width:100%;font-size:17px;font-family:inherit;line-height:1.6;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.mnav-search-btn{display:block;width:100%;margin-top:10px;font-size:16.5px;font-family:inherit;font-weight:700;padding:12px;border:none;border-radius:10px;background:var(--slate);color:#fff;cursor:pointer}
+.mnav-top{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;position:fixed;right:14px;bottom:16px;width:54px;height:54px;border-radius:50%;background:var(--slate);color:#fff;border:2px solid #fff;box-shadow:0 3px 10px rgba(20,51,74,.4);z-index:70;cursor:pointer;font-family:inherit;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease;-webkit-tap-highlight-color:transparent}
+.mnav-top svg{width:20px;height:20px;display:block}
+.mnav-top span{font-size:9px;font-weight:700;letter-spacing:.1em;line-height:1.2}
+.mnav-top.show{opacity:1;pointer-events:auto;transform:none}
+body.mnav-lock{overflow:hidden}
+}
+</style></head>
 <body>
 <header class="site-head">
 <div class="site-name"><a href="../../">サーバー水、ほんとのところ</a></div>
@@ -151,6 +189,11 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <a href="../../about/">このサイトについて</a>
 </nav>
 </header>
+<div class="mnav-bar" role="navigation" aria-label="スマホ用メニュー">
+<button class="mnav-btn mnav-btn-menu" type="button" aria-label="メニューを開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>メニュー</span></button>
+<a class="mnav-btn" href="../../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span>ホーム</span></a>
+<button class="mnav-btn mnav-btn-search" type="button" aria-label="検索と主要ページを開く"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>検索・主要ページ</span></button>
+</div>
 <main>
 <section class="active" data-desc="粉ミルクの調乳に推奨される70℃以上に、ウォーターサーバーの温水（80〜90℃）は届くのか。冷ます手間、夜間の音、消毒には使えないことまで、場面に沿って確かめます。" data-page="milk" data-title="夜中の調乳に、サーバーのお湯は使えるか｜サーバー水、ほんとのところ">
 <h1>夜中の調乳に、サーバーのお湯は使えるか</h1>
@@ -194,6 +237,30 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 <p class="checked-note">このページの内容は2026年12月5日時点の調査に基づきます。</p>
 </section>
 </main>
+<div class="mnav-overlay"></div>
+<aside class="mnav-panel mnav-panel-left" aria-label="ページ一覧">
+<div class="mnav-panel-head"><span>ページ一覧</span><button class="mnav-close" type="button" aria-label="メニューを閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<ul class="mnav-list">
+<li><a class="mnav-link" href="../../"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span>トップ</a></li>
+</ul>
+<div class="mnav-group">場面から探す</div>
+<ul class="mnav-list"><li><a class="mnav-link" href="../../scenes/milk/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5h4"/><path d="M10.5 3.5v3l-1.8 3v10a1.5 1.5 0 0 0 1.5 1.5h3.6a1.5 1.5 0 0 0 1.5-1.5v-10l-1.8-3v-3"/><path d="M8.7 13.5h6.6"/></svg></span>夜中の調乳</a></li><li><a class="mnav-link" href="../../scenes/elderly/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>高齢の実家へ</a></li><li><a class="mnav-link" href="../../scenes/medication/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3.5l7 7a4.95 4.95 0 0 1-7 7l-7-7a4.95 4.95 0 0 1 7-7z"/><path d="M9.3 7.3l7 7"/></svg></span>服薬と介護</a></li><li><a class="mnav-link" href="../../scenes/disaster/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>断水・停電</a></li><li><a class="mnav-link" href="../../scenes/cooking/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v2.5a8 8 0 0 1-16 0z"/><path d="M2.5 11h19"/><path d="M10 8a2 2 0 0 1 4 0"/></svg></span>料理の下ごしらえ</a></li></ul>
+<div class="mnav-group">検証と比較</div>
+<ul class="mnav-list"><li><a class="mnav-link" href="../../check/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5" width="13" height="16" rx="2"/><path d="M9 5.2a3 3 0 0 1 6 0"/><path d="M9 13.8l2.1 2.1 3.9-4.1"/></svg></span>切り分け診断</a></li><li><a class="mnav-link" href="../../measure/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1"/><path d="M7.5 9v3M11.5 9v3.8M15.5 9v3"/></svg></span>検証の物差し</a></li><li><a class="mnav-link" href="../../compare/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="M13.5 4.5L17 8l-3.5 3.5"/><path d="M20 16H7"/><path d="M10.5 12.5L7 16l3.5 3.5"/></svg></span>方式の比較</a></li><li><a class="mnav-link" href="../../notfor/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6.2 6.2l11.6 11.6"/></svg></span>向かない用途</a></li></ul>
+<div class="mnav-group">その他</div>
+<ul class="mnav-list"><li><a class="mnav-link" href="../../faq/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.3A2.5 2.5 0 0 1 12 7.6c1.4 0 2.5 1 2.5 2.2 0 1.7-2.3 1.9-2.3 3.4"/><path d="M12.2 16.7h.01" stroke-width="2.8"/></svg></span>よくある質問</a></li><li><a class="mnav-link" href="../../search/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>サイト内検索</a></li><li><a class="mnav-link" href="../../about/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2V16"/><path d="M12 7.6h.01" stroke-width="2.8"/></svg></span>このサイトについて</a></li><li><a class="mnav-link" href="../../privacy/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><path d="M12 14.3v2.2"/></svg></span>プライバシーポリシー</a></li></ul>
+</aside>
+<aside class="mnav-panel mnav-panel-right" aria-label="検索と主要ページ">
+<div class="mnav-panel-head"><span>検索・主要ページ</span><button class="mnav-close" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<form class="mnav-search-form" action="../../search/" method="get">
+<span class="mnav-search-label">サイト内を検索</span>
+<input class="mnav-search-input" type="search" name="q" placeholder="例：調乳 停電 料金" aria-label="サイト内を検索"/>
+<button class="mnav-search-btn" type="submit">探す</button>
+</form>
+<div class="mnav-group">主要ページ</div>
+<ul class="mnav-list"><li><a class="mnav-link" href="../../check/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5" width="13" height="16" rx="2"/><path d="M9 5.2a3 3 0 0 1 6 0"/><path d="M9 13.8l2.1 2.1 3.9-4.1"/></svg></span><span class="mnav-major-text"><span class="mnav-major-title">切り分け診断</span><span class="mnav-major-desc">タップで答える8つの質問で、向いているかを切り分けます。</span></span></a></li><li><a class="mnav-link" href="../../compare/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="M13.5 4.5L17 8l-3.5 3.5"/><path d="M20 16H7"/><path d="M10.5 12.5L7 16l3.5 3.5"/></svg></span><span class="mnav-major-text"><span class="mnav-major-title">方式で比べる</span><span class="mnav-major-desc">宅配型・浄水型、上置き・下置きを5つの軸で比較します。</span></span></a></li><li><a class="mnav-link" href="../../measure/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="6.5" rx="1"/><path d="M7.5 9v3M11.5 9v3.8M15.5 9v3"/></svg></span><span class="mnav-major-text"><span class="mnav-major-title">検証の物差し（5つの軸）</span><span class="mnav-major-desc">温度、停電・断水の可否、月々の総額、交換の負担、向かない用途。</span></span></a></li><li><a class="mnav-link" href="../../scenes/milk/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5h4"/><path d="M10.5 3.5v3l-1.8 3v10a1.5 1.5 0 0 0 1.5 1.5h3.6a1.5 1.5 0 0 0 1.5-1.5v-10l-1.8-3v-3"/><path d="M8.7 13.5h6.6"/></svg></span><span class="mnav-major-text"><span class="mnav-major-title">夜中の調乳</span><span class="mnav-major-desc">サーバーの温水は調乳に推奨される70℃以上に届くのか。</span></span></a></li><li><a class="mnav-link" href="../../scenes/elderly/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="mnav-major-text"><span class="mnav-major-title">高齢の実家へのプレゼント</span><span class="mnav-major-desc">12kgボトルの交換と操作の複雑さという壁も確かめます。</span></span></a></li><li><a class="mnav-link" href="../../scenes/disaster/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="mnav-major-text"><span class="mnav-major-title">断水・停電のとき</span><span class="mnav-major-desc">停電時に水が出るのは上置き＋コック・レバー式だけです。</span></span></a></li><li><a class="mnav-link" href="../../faq/"><span class="mnav-link-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.3A2.5 2.5 0 0 1 12 7.6c1.4 0 2.5 1 2.5 2.2 0 1.7-2.3 1.9-2.3 3.4"/><path d="M12.2 16.7h.01" stroke-width="2.8"/></svg></span><span class="mnav-major-text"><span class="mnav-major-title">よくある質問</span><span class="mnav-major-desc">契約・解約・総額・向かない用途などの疑問を集めました。</span></span></a></li></ul>
+</aside>
+<button class="mnav-top" type="button" aria-label="ページの先頭へ戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5.5"/><path d="M5.8 11.8L12 5.5l6.2 6.3"/></svg><span>TOP</span></button>
 <footer>
 <div class="foot-name">サーバー水、ほんとのところ</div>
 <nav>
@@ -215,6 +282,35 @@ footer p{font-size:12.5px;color:#9FBECF;max-width:880px}
 </nav>
 <p>このサイトは、ウォーターサーバーの売り文句を生活の場面ごとに確かめる個人運営の検証ノートです。掲載情報は確認時点のもので、価格や仕様は変わることがあります。申し込みの前に、各メーカーの公式ページで最新の条件を確認してください。このサイトにはアフィリエイト広告（PRリンク）が含まれる場合があります。</p>
 </footer>
+<script>
+(function(){
+var body=document.body;
+function closeAll(){body.classList.remove('mnav-open-left','mnav-open-right','mnav-lock');}
+function openPanel(cls){closeAll();body.classList.add(cls,'mnav-lock');}
+var btnMenu=document.querySelector('.mnav-btn-menu');
+if(btnMenu){btnMenu.addEventListener('click',function(){openPanel('mnav-open-left');});}
+var btnSearch=document.querySelector('.mnav-btn-search');
+if(btnSearch){btnSearch.addEventListener('click',function(){openPanel('mnav-open-right');});}
+document.querySelectorAll('.mnav-close').forEach(function(el){el.addEventListener('click',closeAll);});
+var overlay=document.querySelector('.mnav-overlay');
+if(overlay){overlay.addEventListener('click',closeAll);}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll();}});
+var topBtn=document.querySelector('.mnav-top');
+if(topBtn){
+topBtn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+window.addEventListener('scroll',function(){
+if(window.scrollY>420){topBtn.classList.add('show');}else{topBtn.classList.remove('show');}
+},{passive:true});
+}
+try{
+var q=new URLSearchParams(window.location.search).get('q');
+if(q){
+var inp=document.querySelector('main .search-input');
+if(inp){inp.value=q;inp.dispatchEvent(new Event('input',{bubbles:true}));}
+}
+}catch(e){}
+})();
+</script>
 
 </body>
 </html>
