@@ -176,11 +176,17 @@ body.mnav-open-left .mnav-panel-left,body.mnav-open-right .mnav-panel-right{tran
 .mnav-diag-main{font-size:15px;font-weight:800;letter-spacing:.02em;line-height:1.15}
 .mnav-diag svg{width:21px;height:21px;display:block;flex:0 0 auto}
 .mnav-diag:active{background:#8FC3DC}
-.site-head .site-sub{display:none}
-.site-head nav{display:none}
+header.site-head .site-sub{display:none}
+header.site-head nav{display:none}
 footer{padding-bottom:84px}
 body.mnav-lock{overflow:hidden}
 }
+</style>
+<style>
+/* 場面ページ末尾の導線ブロック：その場面に合う方式の機種表（/compare/ の該当グループ、対応が無い場面は先頭）へつなぐ。PC・スマホ共通。 */
+.scene-fit{background:#E3F0F7;border:1px solid var(--ice);border-radius:10px;padding:14px 16px;margin:16px 0;text-align:center}
+.scene-fit p{margin:0;text-align:left}
+.scene-fit-btn{display:block;width:fit-content;max-width:100%;margin:12px auto 2px;background:var(--slate);color:#fff;text-decoration:none;font-size:17.5px;font-weight:700;padding:13px 26px;border-radius:10px}
 </style></head>
 <body>
 <header class="site-head">
@@ -232,6 +238,10 @@ body.mnav-lock{overflow:hidden}
 <div class="summary-box">
 <div class="box-title">この場面のまとめ</div>
 <p>料理の場面では、温水の「すぐ沸く」より、冷水の「作らずに済む」が効きます。下ごしらえの小さな工程を1つ消す、というのがサーバーの現実的な役割です。</p>
+</div>
+<div class="scene-fit">
+<p>料理では、冷水がすぐ出ることが物差しです。使う量が多い暮らしでは、浄水型も候補になります。方式ごとの代表機種と月額の目安を、比較のページにまとめています。</p>
+<a class="scene-fit-btn" href="../../compare/">この場面に合う方式の機種を見る</a>
 </div>
 <div class="rel-links">
 関連：<a href="../../measure/">検証の物差し（温度の真実）</a><a href="../../notfor/">メーカーが案内する向かない用途など</a><a href="../../scenes/milk/">夜中の調乳</a><a href="../../scenes/disaster/">断水・停電時の備え</a>
