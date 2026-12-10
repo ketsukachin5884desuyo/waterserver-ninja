@@ -183,6 +183,21 @@ body.mnav-lock{overflow:hidden}
 }
 </style>
 <style>
+/* /check/ 診断結果の提案カード：条件に合う機種を1つだけ、画像・機種名・簡潔な理由・詳細トグル・A8リンクで出す。PC・スマホ共通。 */
+.diag-rec{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;box-shadow:0 2px 8px rgba(20,51,74,.08);text-align:center}
+.diag-rec-title{font-weight:800;font-size:17px;color:var(--slate);margin-bottom:10px}
+.diag-rec .model-photo{max-width:340px;margin:0 auto 6px}
+.diag-rec .model-photo img{height:200px}
+.diag-rec-name{font-size:18px;font-weight:700;margin:8px 0 4px}
+.diag-rec-reason{text-align:left;margin:6px 0}
+.diag-rec-toggle{display:block;margin:10px auto 2px;padding:10px 26px;border-radius:999px;border:1.5px solid var(--slate);background:#fff;color:var(--slate);font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.diag-rec-detail{display:none;text-align:left;margin:10px 0 0}
+.diag-rec.open .diag-rec-detail{display:block}
+.diag-rec-detail p{margin:0}
+.diag-rec-btn{margin:14px 0 0}
+.diag-rec-btn a{display:block;width:fit-content;max-width:100%;margin:0 auto;background:var(--slate);color:#fff;text-decoration:none;font-size:17.5px;font-weight:700;padding:13px 26px;border-radius:10px}
+.diag-rec-pr{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.diag-rec-more{margin:10px 0 0}
 /* /check/ スマホ：導入文より先に診断本体（最初の設問）を出し、このページでは診断の追随ボタンを出さない。
    表示順の入れ替えは flex の order のみ（DOMの内容・順序は正本どおり）。PC表示は無変更。 */
 @media(max-width:640px){
@@ -317,6 +332,43 @@ var marks='';
 for(var i=0;i<5;i++){marks+= i<s.n ? '★' : '<span class="off">★</span>';}
 return '<div class="diag-stars"><span class="diag-stars-label">おすすめ度</span><span class="diag-stars-marks">'+marks+'</span><span class="diag-stars-num">'+s.n+' / 5</span></div><p class="diag-stars-note">'+s.cap+'</p>';
 }
+var MODELS={
+fuji:{name:'レンタルサーバー（富士おいしい水）',img:'assets/model-fuji.jpg',alt:'富士おいしい水のレンタルサーバー（床置きタイプ）の製品写真',group:'g-top',a8:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK89+FZQNQA+51J0+5YRHE" rel="nofollow">富士おいしい水</a>\n<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIK89+FZQNQA+51J0+5YRHE" alt="">'},
+premium:{name:'スリムサーバー4（プレミアムウォーター）',img:'assets/model-premium.png',alt:'プレミアムウォーターのウォーターサーバー「スリムサーバー4」の製品写真',group:'g-top',a8:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK89+FQT5NM+2NB4+5YRHE" rel="nofollow">プレミアムウォーター</a>\n<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIK89+FQT5NM+2NB4+5YRHE" alt="">'},
+oken:{name:'スマートプラス（オーケンウォーター）',img:'assets/model-oken.jpg',alt:'オーケンウォーターのウォーターサーバー「スマートプラス」の製品写真',group:'g-bottom',a8:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8A+DPGO2+1LOO+5YRHE" rel="nofollow">オーケンウォーター</a>\n<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIK8A+DPGO2+1LOO+5YRHE" alt="">'},
+slat:{name:'Slat（フレシャス）',img:'assets/model-slat.jpg',alt:'フレシャスのウォーターサーバー「Slat」の製品写真',group:'g-bottom',a8:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK89+F8Y5IA+2B8Y+61RIA" rel="nofollow">フレシャス</a>\n<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIK89+F8Y5IA+2B8Y+61RIA" alt="">'},
+litta2:{name:'litta2（Locca）',img:'assets/model-locca.png',alt:'Loccaの浄水型ウォーターサーバー「litta2」の製品写真',group:'g-purifier',a8:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8A+1O59UQ+4M36+5YRHE" rel="nofollow">Locca</a>\n<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIK8A+1O59UQ+4M36+5YRHE" alt="">'},
+tall:{name:'tall（every frecious）',img:'assets/model-tall.jpg',alt:'エブリィフレシャスの浄水型ウォーターサーバー「tall」の製品写真',group:'g-purifier',a8:'<a href="https://px.a8.net/svt/ejp?a8mat=4BIK8A+XY78I+2B8Y+15Q22Q" rel="nofollow">every frecious（エブリィフレシャス）</a>\n<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIK8A+XY78I+2B8Y+15Q22Q" alt="">'}
+};
+function pickModel(r){
+if(r.burden){
+if(answers.floor==='stairs'){return {m:'litta2',reason:'住まいの条件では、階段でのボトルの運搬がいちばんの壁になりそうです。litta2はボトル交換自体がない浄水型で、本体も小さい卓上型です。',detail:'エレベーターのない3階以上では、12kgのボトルを階段で運ぶ作業が、契約の続く間ずっと付いて回ります。litta2は水道水を本体でろ過する浄水型なので、ボトルの受け取り・保管・交換がそもそもありません。本体は幅230mm×奥行347mm×高さ500mmの、給水タンク式の卓上型です。温水は約85℃（再加熱で約90℃）まで出ます。'};}
+if(r.scenes.indexOf('elderly')>=0){return {m:'slat',reason:'ボトルの持ち上げが難しい暮らしには、本体の下に差し込む下置き型が合います。Slatは下置き型で、注ぐ操作も電動ボタン式です。',detail:'ボトル交換の持ち上げが難しい暮らしでは、交換の方式が機種選びの中心になります。Slatはボトルを本体の下のスペースに入れる下置き型で、9.3Lのボトルを持ち上げずにセットできます。注ぐ操作は電動ボタン式です。温水は80〜85℃で、リヒート機能で約90℃まで上げられます。'};}
+return {m:'oken',reason:'約12kgのボトルを持ち上げる作業が壁になりそうです。スマートプラスは本体の下にボトルをセットする下置き型で、持ち上げずに交換できます。',detail:'約12kgのボトルを本体の上まで持ち上げる上置き型は、交換のたびに負担がかかります。スマートプラスはボトルを本体の下部にセットする下置き型なので、持ち上げる作業がありません。出水はレバー式、温水は80〜90℃です。'};
+}
+if(answers.disaster==='yes'){return {m:'fuji',reason:'停電や断水への備えが気になる、という条件でした。レンタルサーバーは上置き＋レバー式で、停電のときも常温水を出せます。',detail:'停電のときに水が出るかどうかは、方式で決まります。レンタルサーバーはボトルを上に載せる上置き型で、出水はレバー式のため、停電中も常温水を出せます。温水は約80〜90℃（ECOモードでは約60℃前後まで下がります）。断水のときも、宅配型は手元のボトルの分だけ使えます。'};}
+if(answers.baby==='yes'){return {m:'premium',reason:'ミルク作りでは、夜中でも待たずにお湯が出ることが助けになります。スリムサーバー4の温水は約85℃で、調乳に推奨される70℃以上に届いています。',detail:'調乳では、温水の温度が70℃以上に届くかが物差しになります。スリムサーバー4の温水は約85℃で、この条件に届いています。作ったミルクを飲める温度まで冷ます手間は残りますが、夜中にやかんで沸かす作業はなくなります。本体は上置き型で、付属の非常用コックをボトルに差すと、停電のときも常温水を出せます。'};}
+if(answers.elderly==='yes'){return {m:'premium',reason:'贈り先での設置や最初のセットの手間が心配な場面です。プレミアムウォーターには、設置まで代行してくれる有料設置サービスがあります。',detail:'贈り先で心配なのは、届いたあとの設置と、最初のボトルを機械にセットする最後の一手間です。プレミアムウォーターには、設置業者が訪問してサーバーの設置と梱包材の回収を行う有料設置サービスがあります。スリムサーバー4は上置き型で温水は約85℃、付属の非常用コックをボトルに差すと、停電のときも常温水を出せます。'};}
+if(answers.care==='yes'){return {m:'litta2',reason:'服薬や介護の水は、使う場所の近くに置けることが効きます。litta2は小さい卓上型で、食卓の近くにも置きやすい大きさです。',detail:'服薬や介護の水は、決まった時間に、使う場所の近くですぐ用意できることが効きます。litta2は幅230mm×奥行347mm×高さ500mmの卓上型で、食卓の近くにも置きやすい大きさです。水道水をろ過する浄水型なので、ボトル交換の作業もありません。温水は約85℃（再加熱で約90℃）です。'};}
+if(answers.cooking==='yes'){return {m:'tall',reason:'料理でお湯や冷水をよく使う暮らしには、使う量を気にしにくい浄水型が合います。tallは水道水をろ過する浄水型です。',detail:'料理で水をよく使う暮らしでは、使う量だけ水代がかかる意識になりにくい方式が合います。tallは水道水を本体でろ過する浄水型で、定額制の機種では料理にも惜しみなく使えるとメーカー公式が案内しています。温水は80〜85℃（高温水は約90℃）で、冷水もすぐ出せます。本体は幅290mm×奥行363mm×高さ1,125mmの床置き型です。'};}
+return {m:'fuji',reason:'聞いた条件に合う標準的な形として、上置き＋レバー式のレンタルサーバーが候補です。停電のときも常温水が出る方式です。',detail:'聞いた条件の範囲では、特定の方式でなければ困る事情は見当たりませんでした。その場合は、標準的な上置き＋レバー式が候補になります。レンタルサーバーは停電のときも常温水が出る方式で、温水は約80〜90℃（ECOモードでは約60℃前後まで下がります）。'};
+}
+function recCard(r){
+var p=pickModel(r);
+var d=MODELS[p.m];
+var h='<div class="diag-rec">';
+h+='<div class="diag-rec-title">あなたの条件に合う機種の候補</div>';
+h+='<span class="model-photo"><img src="'+d.img+'" alt="'+d.alt+'"></span>';
+h+='<p class="diag-rec-name">'+d.name+'</p>';
+h+='<p class="diag-rec-reason">'+p.reason+'</p>';
+h+='<button class="diag-rec-toggle" id="diag-rec-toggle-btn" type="button" aria-expanded="false">詳しく見る</button>';
+h+='<div class="diag-rec-detail"><p>'+p.detail+'</p></div>';
+h+='<div class="diag-rec-btn">'+d.a8+'</div>';
+h+='<p class="diag-rec-pr">会社名のリンクはアフィリエイト広告（PRリンク）です。</p>';
+h+='<p class="diag-rec-more"><a href="../compare/#'+d.group+'">他の機種と比べる</a></p>';
+h+='</div>';
+return h;
+}
 function buildResult(){
 var r=diagnose(answers);
 var h='';
@@ -366,6 +418,7 @@ h+='<p class="diag-check">ウォーターサーバーは、使う期間を暮ら
 h+='<p class="diag-check">そして、あなたに必要なくても、周りで必要な人がいるかもしれません。足腰が弱ってきた親御さん、子育てで手いっぱいの方、単身赴任で家族を残してきた方。そういう人には、この知識が役に立つことがあります。必要な人がいたら、持ち帰って勧めてあげてください。</p>';
 links+='<a href="../notfor/">メーカーが案内する向かない用途などを見る</a>';
 }
+if(r.type!=='c'){h+=recCard(r);}
 if(links){h+='<div class="diag-links">'+links+'</div>';}
 h+='<button class="diag-restart" id="diag-restart-btn" type="button">最初からやり直す</button>';
 return h;
@@ -381,6 +434,12 @@ fill.style.width='100%';
 body.style.display='none';
 res.style.display='block';
 res.innerHTML=buildResult();
+var tb=document.getElementById('diag-rec-toggle-btn');
+if(tb){tb.addEventListener('click',function(){
+var card=tb.closest('.diag-rec');var open=card.classList.toggle('open');
+tb.setAttribute('aria-expanded',open?'true':'false');
+tb.textContent=open?'閉じる':'詳しく見る';
+});}
 var rb=document.getElementById('diag-restart-btn');
 rb.addEventListener('click',function(){
 step=0;answers={};
