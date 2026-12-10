@@ -201,6 +201,7 @@ body.mnav-lock{overflow:hidden}
 /* /check/ スマホ：導入文より先に診断本体（最初の設問）を出し、このページでは診断の追随ボタンを出さない。
    表示順の入れ替えは flex の order のみ（DOMの内容・順序は正本どおり）。PC表示は無変更。 */
 @media(max-width:640px){
+section[data-page="check"]>h1 .h1-sub{display:block;font-size:min(16px,4.4vw);font-weight:700;margin-top:6px;letter-spacing:.01em}
 section[data-page="check"].active{display:flex;flex-direction:column}
 section[data-page="check"]>h1{order:1}
 section[data-page="check"]>.diag{order:2;margin-top:0}
@@ -235,7 +236,7 @@ section[data-page="check"]>.checked-note{order:7}
 </div>
 <main>
 <section class="active" data-desc="タップだけで答える8つの質問で、ウォーターサーバーがあなたの暮らしに向いているかを切り分けます。赤ちゃん、介護、住まいの階数、12kgボトルの交換、防災の備え。向いていないという結論も正直に出し、形を選べば向いている場合の出口も示します。" data-page="check" data-title="切り分け診断｜サーバー水、ほんとのところ">
-<h1>切り分け診断：あなたにウォーターサーバーは向いているか</h1>
+<h1>切り分け診断：<span class="h1-sub">あなたにウォーターサーバーは向いているか</span></h1>
 <p class="lead">質問は8つ、タップだけで進みます。聞くのは好みではなく、暮らしの条件です。赤ちゃん、介護、住まいの階数、ボトルの交換、防災の備え。条件が合わなければ、「今は向いていない」という結果も正直に出します。</p>
 <div class="diag" id="diag">
 <div class="diag-progress" id="diag-progress"><span id="diag-progress-text">質問 1 / 8</span><span class="diag-bar"><span class="diag-bar-fill"></span></span></div>
