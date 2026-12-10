@@ -181,6 +181,21 @@ body.mnav-open-left .mnav-panel-left,body.mnav-open-right .mnav-panel-right{tran
 footer{padding-bottom:84px}
 body.mnav-lock{overflow:hidden}
 }
+</style>
+<style>
+/* /check/ スマホ：導入文より先に診断本体（最初の設問）を出し、このページでは診断の追随ボタンを出さない。
+   表示順の入れ替えは flex の order のみ（DOMの内容・順序は正本どおり）。PC表示は無変更。 */
+@media(max-width:640px){
+section[data-page="check"].active{display:flex;flex-direction:column}
+section[data-page="check"]>h1{order:1}
+section[data-page="check"]>.diag{order:2;margin-top:0}
+section[data-page="check"]>.lead{order:3;margin-top:0}
+section[data-page="check"]>p:not(.lead):not(.checked-note){order:4}
+section[data-page="check"]>noscript{order:5}
+section[data-page="check"]>.rel-links{order:6}
+section[data-page="check"]>.checked-note{order:7}
+.mnav-diag{display:none}
+}
 </style></head>
 <body>
 <header class="site-head">
